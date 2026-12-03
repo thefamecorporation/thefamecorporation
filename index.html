@@ -24,98 +24,159 @@
 body{background:var(--bg);color:var(--text);font-family:'Inter','Segoe UI',system-ui,Arial,Helvetica,sans-serif;line-height:1.7;overflow-x:hidden}
 a{color:var(--blue-soft)}
 img{max-width:100%;height:auto}
-header{padding:72px 20px 56px;text-align:center;background:radial-gradient(760px 280px at 50% 0%,rgba(47,123,255,.18),transparent 65%)}
-.logo-img{display:block;width:168px;height:168px;object-fit:cover;object-position:center;border-radius:50%;margin:0 auto 28px;border:1px solid var(--line);box-shadow:0 0 0 6px rgba(47,123,255,.06),0 0 42px rgba(47,123,255,.22)}
+header{padding:80px 20px 64px;text-align:center;background:radial-gradient(760px 280px at 50% 0%,rgba(47,123,255,.18),transparent 65%)}
+.logo-img{display:block;width:168px;height:168px;object-fit:cover;object-position:center;border-radius:50%;margin:0 auto 32px;border:1px solid var(--line);box-shadow:0 0 0 6px rgba(47,123,255,.06),0 0 42px rgba(47,123,255,.22)}
 header h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.07em;text-transform:uppercase;font-weight:800;line-height:1.15}
 header h1 span{color:var(--blue)}
-header .slogan{font-size:clamp(1.05rem,3vw,1.45rem);margin:16px 0 10px;font-weight:600}
+header .slogan{font-size:clamp(1.05rem,3vw,1.45rem);margin:20px 0 12px;font-weight:600}
 header .contact{color:var(--muted)}
-.lang{margin-bottom:28px}
-.lang button{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.28);padding:9px 18px;margin:0 4px;cursor:pointer;border-radius:999px;font-weight:700;letter-spacing:.08em}
+.lang{margin-bottom:32px}
+.lang button{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.28);padding:10px 20px;margin:0 6px;cursor:pointer;border-radius:999px;font-weight:700;letter-spacing:.08em}
 .lang button.active{background:var(--blue);border-color:var(--blue)}
-nav{margin-top:26px}
-nav a{color:#dfe7ff;text-decoration:none;margin:0 12px;font-weight:600}
+nav{margin-top:32px}
+nav a{color:#dfe7ff;text-decoration:none;margin:0 16px;font-weight:600}
 nav a:hover{color:var(--blue-soft)}
-main{max-width:1080px;margin:0 auto;padding:24px 20px 72px;width:100%}
-section{margin-top:72px}
-.kicker{color:var(--blue-soft);text-transform:uppercase;letter-spacing:.32em;font-size:.78rem;font-weight:700;margin-bottom:14px;text-align:center}
-section h2{font-size:clamp(1.55rem,4vw,2.1rem);font-weight:800;letter-spacing:.04em;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-section>.intro{color:var(--muted);max-width:760px}
-.vision{text-align:center;margin-top:64px;padding:56px 28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(47,123,255,.09),rgba(47,123,255,.02));box-shadow:0 0 48px rgba(47,123,255,.10)}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 96px;width:100%}
+section{margin-top:80px}
+.kicker{color:var(--blue-soft);text-transform:uppercase;letter-spacing:.32em;font-size:.78rem;font-weight:700;margin-bottom:18px;text-align:center}
+section h2{font-size:clamp(1.55rem,4vw,2.1rem);font-weight:800;letter-spacing:.04em;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+section>.intro{color:var(--muted);max-width:760px;margin-bottom:20px}
+#videos>p{margin-bottom:20px}#videos>p:last-child{margin-bottom:0}#vision-video>p{margin-bottom:20px}#vision-video>p:last-child{margin-bottom:0}
+.vision{text-align:center;margin-top:72px;padding:64px 32px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(47,123,255,.09),rgba(47,123,255,.02));box-shadow:0 0 48px rgba(47,123,255,.10)}
 .vision-text{font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1.35;font-weight:700;max-width:820px;margin:0 auto}
-.vision-rule{width:56px;height:3px;background:var(--red);margin:28px auto 0;border-radius:2px}
-.about{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:20px;background:var(--panel);padding:48px 44px}
+.vision-rule{width:56px;height:3px;background:var(--red);margin:32px auto 0;border-radius:2px}
+.about{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:20px;background:var(--panel);padding:56px 48px}
 .about h2{text-align:left}
 .about-text{color:#e6ebf5;font-size:1.08rem;max-width:840px}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:32px}
-.pillar{border:1px solid var(--line);border-radius:14px;padding:24px;background:rgba(47,123,255,.05)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-top:40px}
+.pillar{border:1px solid var(--line);border-radius:14px;padding:28px;background:rgba(47,123,255,.05)}
 .pillar .num{color:var(--blue-soft);font-weight:800;letter-spacing:.1em}
-.pillar h3{margin-top:8px;font-size:1.15rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--blue);border-radius:16px;padding:30px;text-align:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.pillar h3{margin-top:12px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--blue);border-radius:16px;padding:36px;text-align:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 14px 36px rgba(47,123,255,.14)}
-.icon{width:72px;height:72px;margin:0 auto 18px;border-radius:16px;background:linear-gradient(160deg,#2f7bff,#1a3f9e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;letter-spacing:.02em}
-.app-logo{display:block;width:120px;height:120px;object-fit:cover;border-radius:16px;margin:0 auto 18px;border:1px solid var(--line)}
-.app-logo-wide{display:block;width:100%;max-width:280px;height:110px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:14px;margin:0 auto 18px}
-.card h3{margin-bottom:8px;font-size:1.25rem}
-.card p{color:var(--muted);margin-bottom:10px}.card .app-slogan{background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:1rem;text-align:center;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.icon{width:72px;height:72px;margin:0 auto 24px;border-radius:16px;background:linear-gradient(160deg,#2f7bff,#1a3f9e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+.app-logo{display:block;width:120px;height:120px;object-fit:cover;border-radius:16px;margin:0 auto 24px;border:1px solid var(--line)}
+.app-logo-wide{display:block;width:100%;max-width:280px;height:110px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:14px;margin:0 auto 24px}
+.card h3{margin-bottom:12px;font-size:1.25rem}
+.card p{color:var(--muted);margin-bottom:14px}.card .app-slogan{background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:1rem;text-align:center;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .price{font-weight:700;color:var(--text)}
 .stats{color:var(--muted);font-size:.95rem}
-.beta{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.beta h4{color:var(--red);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
-.beta p{margin-bottom:12px}
-.btn{display:block;width:100%;margin-top:12px;color:#fff;background:var(--blue);text-decoration:none;font-weight:700;padding:13px 18px;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease}
+.beta{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.beta h4{color:var(--red);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.beta p{margin-bottom:16px}
+.btn{display:block;width:100%;margin-top:16px;color:#fff;background:var(--blue);text-decoration:none;font-weight:700;padding:14px 20px;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(47,123,255,.35)}
 .btn.ghost{background:transparent;color:var(--blue-soft);border:1px solid var(--blue);box-shadow:none}
 .btn.ghost:hover{box-shadow:0 0 18px rgba(47,123,255,.25)}
-.wb1-logo{background:#000;border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 auto 18px;max-width:280px}
+.wb1-logo{background:#000;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 auto 24px;max-width:280px}
 .wb1-logo img{display:block;width:100%;height:auto;border-radius:8px}
-.pay{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:40px 28px;text-align:center;margin-top:72px}
+.pay{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:48px 32px;text-align:center;margin-top:80px}
 .pay h2{border-bottom:none;margin-bottom:8px;padding-bottom:0}
-.pay p{margin:10px auto;color:var(--muted);max-width:640px}
-footer{text-align:center;color:var(--muted);padding:64px 20px 56px;border-top:1px solid rgba(255,255,255,.12)}
-footer p{margin:10px 0}
+.pay p{margin:14px auto;color:var(--muted);max-width:640px}
+footer{text-align:center;color:var(--muted);padding:72px 20px 64px;border-top:1px solid rgba(255,255,255,.12)}
+footer p{margin:14px 0}
 .logo-img-footer{width:150px;height:150px}
-.share{text-align:center;margin-top:72px;padding:40px 28px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
-.share-buttons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
-.share-btn{display:inline-block;padding:10px 18px;border:1px solid var(--blue);border-radius:999px;color:var(--blue-soft);text-decoration:none;font-size:14px;font-weight:700;background:transparent;font-family:inherit;cursor:pointer}
+.share{text-align:center;margin-top:80px;padding:48px 32px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.share-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:24px}
+.share-btn{display:inline-block;padding:12px 20px;border:1px solid var(--blue);border-radius:999px;color:var(--blue-soft);text-decoration:none;font-size:14px;font-weight:700;background:transparent;font-family:inherit;cursor:pointer}
 .share-btn:hover{background:var(--blue);color:#fff}
 .share-btn.copy{background:var(--blue);border-color:var(--blue);color:#fff}
 .share-btn.copy:hover{box-shadow:0 8px 24px rgba(47,123,255,.35)}
 .news-list{list-style:none;text-align:left;max-width:760px;margin:0 auto}
-.news-list li{padding:12px 0;border-bottom:1px solid var(--line);color:#e6ebf5}
+.news-list li{padding:16px 0;border-bottom:1px solid var(--line);color:#e6ebf5}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .dot-live{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.8)}
 .dot-demo{background:#f59e0b}
 .dot-off{background:#6b7280}
 .dot-unknown{background:#9ca3af}
-.omega-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;margin:12px 0;color:var(--muted)}
+.omega-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;margin:16px 0;color:var(--muted)}
 .badge-online{color:#4ade80;border-color:rgba(34,197,94,.5)}
 .badge-local{color:#fbbf24;border-color:rgba(245,158,11,.5)}
-.caps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
-.cap{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--muted)}
-.reach{display:inline-block;margin-top:12px;font-size:.9rem;font-weight:700;color:var(--muted)}
+.caps{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.cap{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.85rem;color:var(--muted)}
+.reach{display:inline-block;margin-top:16px;font-size:.9rem;font-weight:700;color:var(--muted)}
 .reach-ok{color:#4ade80}
 .reach-unknown{color:#9ca3af}
 .chat-fab{position:fixed;right:20px;bottom:20px;z-index:1000;width:60px;height:60px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:1.6rem;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(47,123,255,.45)}
 .chat-panel{position:fixed;right:20px;bottom:92px;z-index:1000;width:min(360px,calc(100vw - 40px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:var(--panel);border:1px solid var(--blue);border-radius:16px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.6)}
 .chat-panel.open{display:flex}
-.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;background:rgba(47,123,255,.14);border-bottom:1px solid var(--line)}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:rgba(47,123,255,.14);border-bottom:1px solid var(--line)}
 .chat-head h3{font-size:1.05rem}
 .chat-mode{font-size:.8rem;font-weight:700;color:#4ade80;border:1px solid rgba(34,197,94,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .chat-close{background:transparent;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
-.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:180px}
-.chat-msg{max-width:88%;padding:10px 12px;border-radius:12px;white-space:pre-line;word-break:break-word;font-size:.95rem;line-height:1.5}
+.chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;min-height:180px}
+.chat-msg{max-width:88%;padding:12px 14px;border-radius:12px;white-space:pre-line;word-break:break-word;font-size:.95rem;line-height:1.5}
 .chat-omega{align-self:flex-start;background:rgba(47,123,255,.14);border:1px solid var(--line)}
 .chat-user{align-self:flex-end;background:var(--blue);color:#fff}
-.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.chat-form input{flex:1;min-width:0;background:#0a0f1c;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:.95rem}
-.chat-form button{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.chat-form{display:flex;gap:12px;padding:14px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:#0a0f1c;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:inherit;font-size:.95rem}
+.chat-form button{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
 .chat-form button:disabled{opacity:.5;cursor:wait}
-@media(max-width:640px){.about{padding:32px 24px}header{padding:56px 16px 44px}}
+@media(max-width:640px){.about{padding:40px 24px}header{padding:64px 16px 48px}}
+</style>
+<style>
+.video-ad-btn{position:fixed;right:16px;bottom:16px;z-index:9998;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.video-ad-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.85);padding:24px}
+.video-ad-box{position:relative;width:min(960px,100%);background:#000;border:1px solid #003368;border-radius:12px;overflow:hidden}
+.video-ad-box video,.video-ad-box iframe{display:block;width:100%;aspect-ratio:16/9;background:#000;border:0}
+.video-ad-close{position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.video-ad-caption{padding:14px 18px;color:#fff;background:#003368;font-size:14px;text-align:center}
+.sound-wrap{position:relative}
+.sound-toggle{position:absolute;top:10px;right:10px;z-index:5;border:0;border-radius:20px;padding:8px 14px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.video-ad-box .sound-toggle{left:10px;right:auto}
+@media (max-width:600px){.video-ad-modal{padding:0}.video-ad-box{border-radius:0;border:0}}
+</style>
+<style id="fsnav-style">
+/* Navigation par sections (menu latéral) — ajout 2026-12-03, aucun contenu existant modifié */
+.fsnav-hidden{display:none!important}
+.fsnav-btn{position:fixed;top:12px;left:12px;z-index:10002;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(0,0,0,.25);border-radius:10px;background:rgba(255,255,255,.92);color:#111;cursor:pointer;font:600 15px/1 system-ui,-apple-system,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fsnav-btn:hover{background:#fff}
+.fsnav-bars{display:flex;flex-direction:column;gap:3px;width:18px}
+.fsnav-bars i{display:block;height:2px;background:currentColor;border-radius:2px}
+.fsnav-panel{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);z-index:10001;background:#fff;color:#111;box-shadow:2px 0 16px rgba(0,0,0,.3);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;padding:70px 0 16px}
+.fsnav-panel.fsnav-open{transform:translateX(0)}
+.fsnav-title{padding:0 18px 10px;font:700 13px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#666}
+.fsnav-panel ul{list-style:none;margin:0;padding:0}
+.fsnav-item{display:block;width:100%;text-align:left;padding:11px 18px;border:0;border-left:4px solid transparent;background:none;color:#111;cursor:pointer;font:500 15px/1.3 system-ui,-apple-system,sans-serif}
+.fsnav-item:hover{background:#f0f0f0}
+.fsnav-item.fsnav-active{background:#eef4ff;border-left-color:#2563eb;font-weight:700}
+.fsnav-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.fsnav-overlay.fsnav-open{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body>
+<!-- Navigation par sections : bouton menu + panneau latéral (ajout 2026-12-03) -->
+<button type="button" id="fsnav-btn" class="fsnav-btn" aria-expanded="false" aria-controls="fsnav-panel"><span class="fsnav-bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-fr="Menu" data-en="Menu">Menu</span></button>
+<nav id="fsnav-panel" class="fsnav-panel" aria-label="Sections du site"><div class="fsnav-title" data-fr="Sections" data-en="Sections">Sections</div><ul>
+<li><button type="button" class="fsnav-item" data-nav-target="vision"><span data-fr="Notre vision" data-en="Our vision">Notre vision</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="about"><span data-fr="À propos" data-en="About">À propos</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="portails"><span data-fr="Nos portails" data-en="Our Portals">Nos portails</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="r3r"><span data-fr="R3R Production" data-en="R3R Production">R3R Production</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="software"><span data-fr="Fame Software" data-en="Fame Software">Fame Software</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="nouveautes"><span data-fr="Nouveautés" data-en="News">Nouveautés</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="paiement"><span data-fr="Paiements" data-en="Payments">Paiements</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="partager"><span data-fr="Partager le portail" data-en="Share the portal">Partager le portail</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="avis-beta-testeurs-ia"><span data-fr="Avis des bêta-testeurs IA" data-en="Avis des bêta-testeurs IA">Avis des bêta-testeurs IA</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="feuille-de-route"><span data-fr="Feuille de route" data-en="Roadmap">Feuille de route</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="videos"><span data-fr="Vidéos &amp; réseaux" data-en="Videos &amp; social media">Vidéos &amp; réseaux</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="vision-video"><span data-fr="Le futur" data-en="The future">Le futur</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="omega-ai"><span data-fr="OMEGA AI" data-en="OMEGA AI">OMEGA AI</span></button></li>
+<li><button type="button" class="fsnav-item" data-nav-target="connecteurs"><span data-fr="Multi-connecteurs" data-en="Multi-connectors">Multi-connecteurs</span></button></li>
+</ul><div class="fsnav-title" data-fr="Écosystème" data-en="Ecosystem">Écosystème</div><ul>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/omega-ai/">OMEGA AI</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/relay/">Relay</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/marketpulse/">MarketPulse</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/business-ultimum/">Business Ultimum</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/bunkers-os-zeta/">Bunkers OS Zeta</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/wb1/">WB1</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/thefamecorporation/">The Fame Corporation</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/r3rproduction/">R3R Production</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/famesoftware/">Fame Software</a></li>
+<li><a class="fsnav-item" href="https://thefamecorporation.github.io/stevefame/">Steve Fame</a></li>
+</ul></nav>
+<div id="fsnav-overlay" class="fsnav-overlay" aria-hidden="true"></div>
+
 <header>
 <div class="lang"><button id="btn-fr" class="active" onclick="setLang('fr')">FR</button><button id="btn-en" onclick="setLang('en')">EN</button></div>
 <img class="logo-img" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/the-fame-corporation.jpg" alt="Logo officiel The Fame Corporation">
@@ -125,19 +186,19 @@ footer p{margin:10px 0}
 <nav><a href="#about" data-fr="À propos" data-en="About">À propos</a><a href="#r3r">R3R Production</a><a href="#software">Fame Software</a><a href="#portails" data-fr="Nos portails" data-en="Our Portals">Nos portails</a><a href="#nouveautes" data-fr="Nouveautés" data-en="News">Nouveautés</a><a href="#paiement" data-fr="Paiements" data-en="Payments">Paiements</a></nav>
 </header>
 <main>
-<section id="vision" class="vision">
+<section data-nav-section="vision" id="vision" class="vision">
 <p class="kicker" data-fr="Notre vision" data-en="Our vision">Notre vision</p>
 <p class="vision-text" data-fr="Construire l'avenir par l'innovation, l'intégrité et l'excellence." data-en="Building the future through innovation, integrity, and excellence.">Construire l'avenir par l'innovation, l'intégrité et l'excellence.</p>
 <div class="vision-rule"></div>
 </section>
-<section id="about" class="about">
+<section data-nav-section="about" id="about" class="about">
 <p class="kicker" style="text-align:left" data-fr="À propos" data-en="About us">À propos</p>
 <h2 data-fr="À PROPOS" data-en="ABOUT US">À PROPOS</h2>
 <p class="about-text" data-fr="Une corporation bâtie sur la vision et les valeurs — The Fame Corporation a été fondée en août 2017 par Steve Pronovost avec une mission claire : bâtir une entreprise qui incarne l'excellence, l'innovation et un impact durable. Depuis nos débuts, nous créons de la valeur par la réflexion stratégique, l'excellence opérationnelle et un engagement envers nos parties prenantes. Notre approche combine l'esprit entrepreneurial et l'exécution disciplinée. Aujourd'hui, The Fame Corporation continue de grandir et d'évoluer, toujours fidèle aux principes fondateurs qui nous guident depuis le premier jour." data-en="A Corporation Built on Vision and Values — The Fame Corporation was founded in August 2017 by Steve Pronovost with a clear mission: to build a company that stands for excellence, innovation, and lasting impact. From our beginnings, we have focused on creating value through strategic thinking, operational excellence, and a commitment to our stakeholders. Our approach combines entrepreneurial spirit with disciplined execution. Today, The Fame Corporation continues to grow and evolve, always staying true to the founding principles that have guided us from day one.">Une corporation bâtie sur la vision et les valeurs — The Fame Corporation a été fondée en août 2017 par Steve Pronovost avec une mission claire : bâtir une entreprise qui incarne l'excellence, l'innovation et un impact durable. Depuis nos débuts, nous créons de la valeur par la réflexion stratégique, l'excellence opérationnelle et un engagement envers nos parties prenantes. Notre approche combine l'esprit entrepreneurial et l'exécution disciplinée. Aujourd'hui, The Fame Corporation continue de grandir et d'évoluer, toujours fidèle aux principes fondateurs qui nous guident depuis le premier jour.</p>
 <div class="pillars"><div class="pillar"><span class="num">01</span><h3 data-fr="Innovation" data-en="Innovation">Innovation</h3></div><div class="pillar"><span class="num">02</span><h3 data-fr="Intégrité" data-en="Integrity">Intégrité</h3></div><div class="pillar"><span class="num">03</span><h3 data-fr="Excellence" data-en="Excellence">Excellence</h3></div></div>
 </section>
-<section id="portails"><p class="kicker" data-fr="Nos portails" data-en="Our Portals">Nos portails</p><h2 data-fr="NOS PORTAILS" data-en="OUR PORTALS">NOS PORTAILS</h2><p class="intro" data-fr="Explorez les deux autres portails de The Fame Corporation." data-en="Explore the other two portals of The Fame Corporation.">Explorez les deux autres portails de The Fame Corporation.</p><div class="grid"><article class="card"><img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/fame-software.png" alt="Logo officiel Fame Software"><h3>Portail Fame Software</h3><p data-fr="Le portail logiciel de The Fame Corporation : Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1." data-en="The software portal of The Fame Corporation: Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS and WB1.">Le portail logiciel de The Fame Corporation : Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1.</p><span class="reach" data-reach="https://thefamecorporation.github.io/famesoftware/" data-reach-kind="portal">● Vérification…</span><a class="btn" href="https://thefamecorporation.github.io/famesoftware/" target="_blank" rel="noopener" data-fr="Visiter le Portail Fame Software" data-en="Visit the Fame Software Portal">Visiter le Portail Fame Software</a></article><article class="card"><img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/r3r-production.jpg" alt="Logo officiel R3R Production"><h3>Portail R3R Production</h3><p data-fr="Le portail du label de The Fame Corporation : 5 artistes, un seul label." data-en="The portal of The Fame Corporation's record label: 5 artists, one label.">Le portail du label de The Fame Corporation : 5 artistes, un seul label.</p><span class="reach" data-reach="https://thefamecorporation.github.io/r3rproduction/" data-reach-kind="portal">● Vérification…</span><a class="btn" href="https://thefamecorporation.github.io/r3rproduction/" target="_blank" rel="noopener" data-fr="Visiter le Portail R3R Production" data-en="Visit the R3R Production Portal">Visiter le Portail R3R Production</a></article></div></section>
-<section id="r3r">
+<section data-nav-section="portails" id="portails"><p class="kicker" data-fr="Nos portails" data-en="Our Portals">Nos portails</p><h2 data-fr="NOS PORTAILS" data-en="OUR PORTALS">NOS PORTAILS</h2><p class="intro" data-fr="Explorez les deux autres portails de The Fame Corporation." data-en="Explore the other two portals of The Fame Corporation.">Explorez les deux autres portails de The Fame Corporation.</p><div class="grid"><article class="card"><img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/fame-software.png" alt="Logo officiel Fame Software"><h3>Portail Fame Software</h3><p data-fr="Le portail logiciel de The Fame Corporation : Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1." data-en="The software portal of The Fame Corporation: Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS and WB1.">Le portail logiciel de The Fame Corporation : Relay, MarketPulse, Business Ultimum, OMEGA AI, Bunkers OS et WB1.</p><span class="reach" data-reach="https://thefamecorporation.github.io/famesoftware/" data-reach-kind="portal">● Vérification…</span><a class="btn" href="https://thefamecorporation.github.io/famesoftware/" target="_blank" rel="noopener" data-fr="Visiter le Portail Fame Software" data-en="Visit the Fame Software Portal">Visiter le Portail Fame Software</a></article><article class="card"><img class="app-logo" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/r3r-production.jpg" alt="Logo officiel R3R Production"><h3>Portail R3R Production</h3><p data-fr="Le portail du label de The Fame Corporation : 5 artistes, un seul label." data-en="The portal of The Fame Corporation's record label: 5 artists, one label.">Le portail du label de The Fame Corporation : 5 artistes, un seul label.</p><span class="reach" data-reach="https://thefamecorporation.github.io/r3rproduction/" data-reach-kind="portal">● Vérification…</span><a class="btn" href="https://thefamecorporation.github.io/r3rproduction/" target="_blank" rel="noopener" data-fr="Visiter le Portail R3R Production" data-en="Visit the R3R Production Portal">Visiter le Portail R3R Production</a></article></div></section>
+<section data-nav-section="r3r" id="r3r">
 <h2>R3R Production</h2>
 <p class="intro" data-fr="Le label de The Fame Corporation." data-en="The record label of The Fame Corporation.">Le label de The Fame Corporation.</p>
 <div class="grid">
@@ -149,7 +210,7 @@ footer p{margin:10px 0}
 </div>
 <p style="margin-top:16px"><span data-fr="Label : " data-en="Label: ">Label : </span><a href="https://www.instagram.com/officialr3rproduction/" target="_blank" rel="noopener">Instagram — R3R Production</a></p>
 </section>
-<section id="software">
+<section data-nav-section="software" id="software">
 <h2>Fame Software</h2>
 <p class="intro" data-fr="La division logiciel de The Fame Corporation." data-en="The software division of The Fame Corporation.">La division logiciel de The Fame Corporation.</p>
 <div class="grid">
@@ -165,7 +226,7 @@ footer p{margin:10px 0}
 <article class="card"><div class="wb1-logo"><img src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/wb1.jpg" alt="Logo officiel WB1"></div><h3>Virtual Passport</h3><p data-fr="WB1 — Banque électronique, sécurité Bunkers. Carte VISA virtuelle." data-en="WB1 — Digital bank, Bunkers security. Virtual VISA card.">WB1 — Banque électronique, sécurité Bunkers. Carte VISA virtuelle.</p><p class="app-slogan">Banking that pays you back. 100% of profits go to our members, daily.</p><p class="price" data-live="price" data-app="wb1">Personnel 4,99 $/mois - Entreprise 19,99 $/mois - Premium 24,99 $/mois - Cartes 0 $ / 9,99 $ / 49,99 $ / 99,99 $ / 199,99 $ par an</p><div class="paliers-prix"><p><strong>1000 premiers −80 % :</strong> Personnel 1,00 $/mois · Entreprise 4,00 $/mois · Premium 5,00 $/mois</p><p><strong>Clients 1001–5000 −50 % :</strong> Personnel 2,50 $/mois · Entreprise 10,00 $/mois · Premium 12,50 $/mois</p><p><strong>Plein tarif (après 5000 clients) :</strong> Personnel 4,99 $/mois · Entreprise 19,99 $/mois · Premium 24,99 $/mois</p><p>1/5000 clients — palier −80 % : 1/1000 pris, 999 restantes ; palier −50 % : 0/4000 pris. Tarif réduit gelé 5 ans par client.</p></div><span class="reach" data-reach="https://thefamecorporation.github.io/wb1/" data-reach-kind="app">● Vérification…</span><a class="btn" href="https://thefamecorporation.github.io/wb1/" target="_blank" rel="noopener" data-fr="Voir le site" data-en="View the website">Voir le site</a><div class="beta"><h4 data-fr="100 bêta-testeurs" data-en="100 beta testers">100 bêta-testeurs</h4><p data-live="beta" data-app="wb1">100 places gratuites 1 an — 1/100 inscrits, vérifié le 30 nov. 2026</p><a class="btn ghost" href="mailto:famesoftwaresupport@gmail.com?subject=WB1" data-fr="Nous contacter" data-en="Contact us">Nous contacter</a></div></article>
 </div>
 </section>
-<section id="nouveautes">
+<section data-nav-section="nouveautes" id="nouveautes">
 <p class="kicker" data-fr="Nouveautés" data-en="News">Nouveautés</p>
 <h2 data-fr="NOUVEAUTÉS" data-en="NEWS">NOUVEAUTÉS</h2>
 <p class="intro" data-fr="Les dernières actualités vérifiées de The Fame Corporation." data-en="The latest verified news from The Fame Corporation.">Les dernières actualités vérifiées de The Fame Corporation.</p>
@@ -182,13 +243,13 @@ footer p{margin:10px 0}
 </ul>
 <p id="show-line" data-live="show" style="margin-top:24px">Spectacle : Joliette — Bar Hôtel Victoria, 12 déc. 2026 — Billets : https://lepointdevente.com/billets/shownoeljoliette</p>
 </section>
-<section id="paiement" class="pay">
+<section data-nav-section="paiement" id="paiement" class="pay">
 <h2 data-fr="Paiements" data-en="Payments">Paiements</h2>
 <p data-fr="Abonnements : par PayPal ou par paiement de facture : KOHO FINANCIAL — compte 101513268." data-en="Subscriptions: by PayPal or by bill payment: KOHO FINANCIAL — account 101513268.">Abonnements : par PayPal ou par paiement de facture : KOHO FINANCIAL — compte 101513268.</p>
 <p data-fr="Achats uniques (ex. : licence à vie) : PayPal seulement." data-en="One-time purchases (e.g., lifetime licence): PayPal only.">Achats uniques (ex. : licence à vie) : PayPal seulement.</p>
 <p><span data-fr="Inscriptions bêta par courriel : " data-en="Beta sign-ups by email: ">Inscriptions bêta par courriel : </span><a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p>
 </section>
-<section class="share">
+<section data-nav-section="partager" class="share">
 <p class="kicker" data-fr="Partager le portail" data-en="Share the portal">Partager le portail</p>
 <div class="share-buttons">
 <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fthefamecorporation.github.io%2Fthefamecorporation%2F&amp;text=The%20Fame%20Corporation%20%E2%80%94%20Construire%20l%27avenir%20par%20l%27innovation%2C%20l%27int%C3%A9grit%C3%A9%20et%20l%27excellence." target="_blank" rel="noopener">X</a>
@@ -202,20 +263,20 @@ footer p{margin:10px 0}
 <!-- Règle durable : à chaque ronde, si une note individuelle dépasse la meilleure actuelle, mettre à jour la note et l'IA affichées. -->
 <!-- Meilleures notes (règle à cliquet : une note affichée ne baisse jamais) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). R13 a dépassé l'ancienne meilleure pour Relay, MarketPulse, Business Ultimum et WB1 ; OMEGA AI 7/10 (R13) et Bunkers OS 6,5/10 (R13) restent sous leurs meilleures affichées. -->
 <style>
-  .avis-ia{max-width:1100px;margin:2rem auto;padding:1.5rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+  .avis-ia{max-width:1100px;margin:2rem auto;padding:2rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
   .avis-ia__intro{max-width:70ch}
-  .avis-ia__compteur{margin:1.25rem 0}
+  .avis-ia__compteur{margin:1.75rem 0}
   .avis-ia__barre{height:.75rem;background:#e5e7eb;border-radius:999px;overflow:hidden}
   .avis-ia__remplissage{height:100%;width:6%;background:#2563eb;border-radius:999px}
-  .avis-ia__grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1.5rem;list-style:none;padding:0}
-  .avis-ia__carte{border:1px solid #d1d5db;border-radius:.75rem;padding:1rem;background:#fff;color:#000}.avis-ia__carte h3,.avis-ia__carte p{color:#000}
-  .avis-ia__carte h3{margin:0 0 .5rem;font-size:1.1rem}
+  .avis-ia__grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:2rem;list-style:none;padding:0}
+  .avis-ia__carte{border:1px solid #d1d5db;border-radius:.75rem;padding:1.5rem;background:#fff;color:#000}.avis-ia__carte h3,.avis-ia__carte p{color:#000}
+  .avis-ia__carte h3{margin:0 0 .75rem;font-size:1.1rem}
   .avis-ia__badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700}
-  .avis-ia__methode{margin-top:1.5rem;font-size:.9rem;color:#4b5563}
-  .paliers-prix{margin-top:.75rem;font-size:.92rem;line-height:1.5}
-  .paliers-prix p{margin:.35rem 0}
+  .avis-ia__methode{margin-top:2rem;font-size:.9rem;color:#4b5563}
+  .paliers-prix{margin-top:1rem;font-size:.92rem;line-height:1.5}
+  .paliers-prix p{margin:.5rem 0}
 </style>
-<section id="avis-beta-testeurs-ia" class="avis-ia" aria-labelledby="avis-ia-titre" lang="fr-CA">
+<section data-nav-section="avis-beta-testeurs-ia" id="avis-beta-testeurs-ia" class="avis-ia" aria-labelledby="avis-ia-titre" lang="fr-CA">
   <h2 id="avis-ia-titre">Avis des bêta-testeurs IA</h2>
   <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 2 décembre 2026. Chaque application affiche sa meilleure note individuelle reçue lors des rondes R1 à R13, avec l'IA qui l'a donnée.</p>
   <div class="avis-ia__compteur">
@@ -276,8 +337,24 @@ footer p{margin:10px 0}
 })();
 </script>
 <!-- Fin — Section « Avis des bêta-testeurs IA » -->
-<section id="feuille-de-route"><p class="kicker" data-fr="Feuille de route" data-en="Roadmap">Feuille de route</p><h2 data-fr="FEUILLE DE ROUTE STRATÉGIQUE" data-en="STRATEGIC ROADMAP">FEUILLE DE ROUTE STRATÉGIQUE</h2><p class="intro" data-fr="Musique. Logiciel. Un seul empire. Le plan directeur de The Fame Corporation : consolidation des 6 applications, expansion de R3R Production, centralisation à Trois-Rivières et déploiement de Fame Tech, avec l'album Stronger en 2028." data-en="Music. Software. One empire. The master plan of The Fame Corporation: consolidation of the 6 applications, expansion of R3R Production, centralization in Trois-Rivières and deployment of Fame Tech, with the Stronger album in 2028.">Musique. Logiciel. Un seul empire. Le plan directeur de The Fame Corporation : consolidation des 6 applications, expansion de R3R Production, centralisation à Trois-Rivières et déploiement de Fame Tech, avec l'album Stronger en 2028.</p><p><a class="btn" href="feuille-de-route-strategique-the-fame-corporation.pdf" target="_blank" rel="noopener" data-fr="Feuille de route (PDF, FR)" data-en="Roadmap (PDF, FR)">Feuille de route (PDF, FR)</a> <a class="btn" href="feuille-de-route-strategique-the-fame-corporation-en.pdf" target="_blank" rel="noopener" data-fr="Feuille de route (PDF, EN)" data-en="Roadmap (PDF, EN)">Feuille de route (PDF, EN)</a> <a class="btn" href="plan-developpement-25-ans-the-fame-corporation.pdf" target="_blank" rel="noopener" data-fr="Plan 25 ans (PDF, FR)" data-en="25-year plan (PDF, FR)">Plan 25 ans (PDF, FR)</a> <a class="btn" href="plan-developpement-25-ans-the-fame-corporation-en.pdf" target="_blank" rel="noopener" data-fr="Plan 25 ans (PDF, EN)" data-en="25-year plan (PDF, EN)">Plan 25 ans (PDF, EN)</a> <a class="btn" href="plan-developpement.html" data-fr="Voir le programme interactif (frise 2026–2051)" data-en="View the interactive program (2026–2051 timeline)">Voir le programme interactif (frise 2026–2051)</a></p></section>
-<section id="videos"><p class="kicker" data-fr="Suivez-nous" data-en="Follow us">Suivez-nous</p><h2 data-fr="VIDÉOS &amp; RÉSEAUX" data-en="VIDEOS &amp; SOCIAL">VIDÉOS &amp; RÉSEAUX</h2><p class="intro" data-fr="Toutes les vidéos de The Fame Corporation, à regarder directement ici, et nos pages officielles." data-en="All The Fame Corporation videos, watchable right here, and our official pages.">Toutes les vidéos de The Fame Corporation, à regarder directement ici, et nos pages officielles.</p><p><a class="btn" href="https://youtube.com/@thefamecorporation" target="_blank" rel="noopener">YouTube — @thefamecorporation</a> <a class="btn" href="https://x.com/thefamecorp" target="_blank" rel="noopener">X — @thefamecorp</a></p><p class="intro" data-fr="La boîte vidéo tourne en boucle : vidéos en français quand la page est en français, vidéos en anglais quand elle est en anglais. Le son est coupé au départ : clique sur le haut-parleur de la vidéo pour l'activer." data-en="The video box loops: French videos when the page is in French, English videos when it is in English. Sound starts muted: click the video's speaker icon to unmute.">La boîte vidéo tourne en boucle : vidéos en français quand la page est en français, vidéos en anglais quand elle est en anglais. Le son est coupé au départ : clique sur le haut-parleur de la vidéo pour l'activer.</p><div id="video-box-fr" style="max-width:860px;margin:0 auto"><iframe id="video-frame-fr" src="https://www.youtube-nocookie.com/embed/drGBSWma_-A?playlist=drGBSWma_-A,sX2vOPVfgaI,E_a2E7OYhUg,gWlXDowjXic,d_PuuVId3TE,1u6HuRFhd8M,2DX0ffH3lvc,Ux3-q8x_7Y4&loop=1&autoplay=1&mute=1&rel=0" title="Boîte vidéo The Fame Corporation — vidéos en français" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe></div><div id="video-box-en" style="max-width:860px;margin:0 auto;display:none"><iframe id="video-frame-en" title="The Fame Corporation video box — English videos" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe></div><p style="text-align:center" data-fr="En boucle : 8 vidéos en français • 23 vidéos en anglais — dont l'aperçu de Stronger 2028 (chaîne Steve Fame)" data-en="Looping: 8 French videos • 23 English videos — including the Stronger 2028 preview (Steve Fame channel)">En boucle : 8 vidéos en français • 23 vidéos en anglais — dont l'aperçu de Stronger 2028 (chaîne Steve Fame)</p></section>
+<section data-nav-section="feuille-de-route" id="feuille-de-route"><p class="kicker" data-fr="Feuille de route" data-en="Roadmap">Feuille de route</p><h2 data-fr="FEUILLE DE ROUTE STRATÉGIQUE" data-en="STRATEGIC ROADMAP">FEUILLE DE ROUTE STRATÉGIQUE</h2><p class="intro" data-fr="Musique. Logiciel. Un seul empire. Le plan directeur de The Fame Corporation : consolidation des 6 applications, expansion de R3R Production, centralisation à Trois-Rivières et déploiement de Fame Tech, avec l'album Stronger en 2028." data-en="Music. Software. One empire. The master plan of The Fame Corporation: consolidation of the 6 applications, expansion of R3R Production, centralization in Trois-Rivières and deployment of Fame Tech, with the Stronger album in 2028.">Musique. Logiciel. Un seul empire. Le plan directeur de The Fame Corporation : consolidation des 6 applications, expansion de R3R Production, centralisation à Trois-Rivières et déploiement de Fame Tech, avec l'album Stronger en 2028.</p><p><a class="btn" href="feuille-de-route-strategique-the-fame-corporation.pdf" target="_blank" rel="noopener" data-fr="Feuille de route (PDF, FR)" data-en="Roadmap (PDF, FR)">Feuille de route (PDF, FR)</a> <a class="btn" href="feuille-de-route-strategique-the-fame-corporation-en.pdf" target="_blank" rel="noopener" data-fr="Feuille de route (PDF, EN)" data-en="Roadmap (PDF, EN)">Feuille de route (PDF, EN)</a> <a class="btn" href="plan-developpement-25-ans-the-fame-corporation.pdf" target="_blank" rel="noopener" data-fr="Plan 25 ans (PDF, FR)" data-en="25-year plan (PDF, FR)">Plan 25 ans (PDF, FR)</a> <a class="btn" href="plan-developpement-25-ans-the-fame-corporation-en.pdf" target="_blank" rel="noopener" data-fr="Plan 25 ans (PDF, EN)" data-en="25-year plan (PDF, EN)">Plan 25 ans (PDF, EN)</a> <a class="btn" href="plan-developpement.html" data-fr="Voir le programme interactif (frise 2026–2051)" data-en="View the interactive program (2026–2051 timeline)">Voir le programme interactif (frise 2026–2051)</a></p></section>
+<section data-nav-section="videos" id="videos"><p class="kicker" data-fr="Suivez-nous" data-en="Follow us">Suivez-nous</p><h2 data-fr="VIDÉOS &amp; RÉSEAUX" data-en="VIDEOS &amp; SOCIAL">VIDÉOS &amp; RÉSEAUX</h2><p class="intro" data-fr="Toutes les vidéos de The Fame Corporation, à regarder directement ici, et nos pages officielles." data-en="All The Fame Corporation videos, watchable right here, and our official pages.">Toutes les vidéos de The Fame Corporation, à regarder directement ici, et nos pages officielles.</p><p><a class="btn" href="https://youtube.com/@thefamecorporation" target="_blank" rel="noopener">YouTube — @thefamecorporation</a> <a class="btn" href="https://x.com/thefamecorp" target="_blank" rel="noopener">X — @thefamecorp</a> <a class="btn" href="https://www.facebook.com/thefamecorporation" target="_blank" rel="noopener">Facebook — @thefamecorporation</a></p><p class="intro" data-fr="La boîte vidéo tourne en boucle : vidéos en français quand la page est en français, vidéos en anglais quand elle est en anglais. Clique sur la vidéo pour activer le son." data-en="The video box loops: French videos when the page is in French, English videos when it is in English. Click the video to turn sound on.">La boîte vidéo tourne en boucle : vidéos en français quand la page est en français, vidéos en anglais quand elle est en anglais. Clique sur la vidéo pour activer le son.</p><div id="video-box-fr" style="max-width:860px;margin:0 auto 24px" class="sound-wrap"><button class="sound-toggle" data-sound-for="video-frame-fr" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button><iframe id="video-frame-fr" src="https://www.youtube-nocookie.com/embed/drGBSWma_-A?playlist=drGBSWma_-A,sX2vOPVfgaI,E_a2E7OYhUg,gWlXDowjXic,d_PuuVId3TE,1u6HuRFhd8M,2DX0ffH3lvc,Ux3-q8x_7Y4&loop=1&autoplay=1&mute=1&rel=0&enablejsapi=1" title="Boîte vidéo The Fame Corporation — vidéos en français" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0" data-yt-sound></iframe></div><div id="video-box-en" style="max-width:860px;margin:0 auto 24px;display:none" class="sound-wrap"><button class="sound-toggle" data-sound-for="video-frame-en" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button><iframe id="video-frame-en" title="The Fame Corporation video box — English videos" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0" data-yt-sound></iframe></div><p style="text-align:center" data-fr="En boucle : 8 vidéos en français • 23 vidéos en anglais — dont l'aperçu de Stronger 2028 (chaîne Steve Fame)" data-en="Looping: 8 French videos • 23 English videos — including the Stronger 2028 preview (Steve Fame channel)">En boucle : 8 vidéos en français • 23 vidéos en anglais — dont l'aperçu de Stronger 2028 (chaîne Steve Fame)</p></section>
+<section data-nav-section="vision-video" id="vision-video"><p class="kicker" data-fr="Le futur" data-en="The future">Le futur</p><h2 data-fr="LE FUTUR &amp; LA VISION" data-en="THE FUTURE &amp; THE VISION">LE FUTUR &amp; LA VISION</h2><p class="intro" data-fr="Quatre minutes pour comprendre où va The Fame Corporation : ce qui existe déjà, le plan 2026–2031, et la vision jusqu'en 2051 — en distinguant clairement le réel de la vision." data-en="Four minutes to understand where The Fame Corporation is headed: what already exists, the 2026–2031 plan, and the vision to 2051 — clearly separating reality from vision.">Quatre minutes pour comprendre où va The Fame Corporation : ce qui existe déjà, le plan 2026–2031, et la vision jusqu'en 2051 — en distinguant clairement le réel de la vision.</p><div id="vision-box-fr" style="max-width:860px;margin:0 auto 24px" class="sound-wrap"><button class="sound-toggle" data-sound-for="vision-frame-fr" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button><video id="vision-frame-fr" src="assets/videos/vision-futur-fr.mp4" title="Le futur et la vision de The Fame Corporation (français)" loop muted autoplay playsinline controls style="width:100%;aspect-ratio:16/9;background:#000"></video></div><div id="vision-box-en" style="max-width:860px;margin:0 auto 24px;display:none" class="sound-wrap"><button class="sound-toggle" data-sound-for="vision-frame-en" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button><video id="vision-frame-en" title="The future and vision of The Fame Corporation (English)" loop muted autoplay playsinline controls style="width:100%;aspect-ratio:16/9;background:#000"></video></div><p style="text-align:center" data-fr="En français ou en anglais, selon la langue de la page. Clique sur la vidéo pour activer le son." data-en="In French or in English, following the page language. Click the video to turn sound on.">En français ou en anglais, selon la langue de la page. Clique sur la vidéo pour activer le son.</p></section>
+<section data-nav-section="omega-ai" id="omega-ai">
+<h2 data-fr="OMEGA AI — Pose ta question" data-en="OMEGA AI — Ask a question">OMEGA AI — Pose ta question</h2>
+<p data-fr="OMEGA AI, le cœur de l’écosystème Fame Software, répond ici en direct depuis le serveur Cloudflare." data-en="OMEGA AI, the heart of the Fame Software ecosystem, answers here live from the Cloudflare server.">OMEGA AI, le cœur de l’écosystème Fame Software, répond ici en direct depuis le serveur Cloudflare.</p>
+<form id="fp-ask-form"><label for="fp-ask-q" data-fr="Ta question" data-en="Your question">Ta question</label> <input id="fp-ask-q" type="text" autocomplete="off" required maxlength="500"> <button type="submit" id="fp-ask-btn" data-fr="Demander à OMEGA AI" data-en="Ask OMEGA AI">Demander à OMEGA AI</button></form>
+<div id="fp-ask-out" role="status" aria-live="polite"></div>
+<p data-fr="Si le quota gratuit du serveur est épuisé, OMEGA AI répond « momentanément indisponible » — aucune réponse n’est inventée." data-en="If the server’s free quota is exhausted, OMEGA AI answers “momentarily unavailable” — no answer is ever invented.">Si le quota gratuit du serveur est épuisé, OMEGA AI répond « momentanément indisponible » — aucune réponse n’est inventée.</p>
+</section>
+<section data-nav-section="connecteurs" id="connecteurs">
+<h2 data-fr="Multi-connecteurs — état en direct" data-en="Multi-connectors — live status">Multi-connecteurs — état en direct</h2>
+<p data-fr="Santé du serveur Cloudflare, capacités d’OMEGA AI et disponibilité des 6 applications, lus en direct. Les appels publics basculent automatiquement du serveur principal vers le serveur de secours." data-en="Cloudflare server health, OMEGA AI capabilities and availability of the 6 applications, read live. Public calls automatically fall back from the primary server to the backup server.">Santé du serveur Cloudflare, capacités d’OMEGA AI et disponibilité des 6 applications, lus en direct. Les appels publics basculent automatiquement du serveur principal vers le serveur de secours.</p>
+<div id="fp-mc-grid" role="status">Vérification de l’état…</div>
+<button type="button" id="fp-mc-refresh" data-fr="Vérifier maintenant" data-en="Check now">Vérifier maintenant</button>
+<p class="hint" id="fp-mc-meta"></p>
+<p><a href="https://thefamecorporation.github.io/omega-ai/">OMEGA AI</a> · <a href="https://thefamecorporation.github.io/relay/">Relay</a> · <a href="https://thefamecorporation.github.io/marketpulse/">MarketPulse</a> · <a href="https://thefamecorporation.github.io/business-ultimum/">Business Ultimum</a> · <a href="https://thefamecorporation.github.io/bunkers-os-zeta/">Bunkers OS Zeta</a> · <a href="https://thefamecorporation.github.io/wb1/">WB1</a> · <a href="https://thefamecorporation.github.io/thefamecorporation/">The Fame Corporation</a> · <a href="https://thefamecorporation.github.io/r3rproduction/">R3R Production</a> · <a href="https://thefamecorporation.github.io/famesoftware/">Fame Software</a> · <a href="https://thefamecorporation.github.io/stevefame/">Steve Fame</a></p>
+</section>
 </main>
 <footer>
 <img class="logo-img logo-img-footer" src="https://raw.githubusercontent.com/thefamecorporation/thefamecorporation/main/assets/logos/the-fame-corporation.jpg" alt="Logo officiel The Fame Corporation">
@@ -285,7 +362,7 @@ footer p{margin:10px 0}
 <p data-fr="© 2026 The Fame Corporation. Tous droits réservés." data-en="© 2026 The Fame Corporation. All rights reserved.">© 2026 The Fame Corporation. Tous droits réservés.</p>
 <p data-fr="Fondée en août 2017" data-en="Established August 2017">Fondée en août 2017</p>
 <p data-fr="Siège social : 734 rue de Tonnancour, Trois-Rivières, Québec, Canada G9A 4P6" data-en="Head office: 734 rue de Tonnancour, Trois-Rivières, Québec, Canada G9A 4P6">Siège social : 734 rue de Tonnancour, Trois-Rivières, Québec, Canada G9A 4P6</p>
-<p id="last-updated" data-live="updated">Dernière mise à jour : 30 nov. 2026</p>
+<p id="last-updated" data-live="updated" class="last-update"><span data-fr="Dernière mise à jour : " data-en="Last update: ">Dernière mise à jour : </span><span id="last-update-date" data-last-update="2026-12-03"></span></p>
 <p><a href="mailto:famesoftwaresupport@gmail.com">famesoftwaresupport@gmail.com</a></p>
 </footer>
 <button class="chat-fab" id="omega-chat-fab" aria-label="Ouvrir le chat OMEGA AI">Ω</button>
@@ -295,10 +372,103 @@ footer p{margin:10px 0}
 <form class="chat-form" id="omega-chat-form"><input id="omega-chat-input" type="text" placeholder="Pose ta question…" autocomplete="off"><button type="submit" data-fr="Envoyer" data-en="Send">Envoyer</button></form>
 </div>
 <script>
-var VIDEO_FR='https://www.youtube-nocookie.com/embed/drGBSWma_-A?playlist=drGBSWma_-A,sX2vOPVfgaI,E_a2E7OYhUg,gWlXDowjXic,d_PuuVId3TE,1u6HuRFhd8M,2DX0ffH3lvc,Ux3-q8x_7Y4&loop=1&autoplay=1&mute=1&rel=0';var VIDEO_EN='https://www.youtube-nocookie.com/embed/drGBSWma_-A?playlist=drGBSWma_-A,B3cdzWWLySk,L9wxvGOqntg,1kMzTMeSaso,9ZvHLUsVyfQ,tvmta9tFPo0,Z4-rbE5cr6o,oAAeuUEaGtY,FungFWJWsRY,UqeYZsRjTAo,giJa-CqX-sE,UkISybbBhCw,heb07wAc0dE,gfegI-9Cny0,yHlqrpR1JAQ,4IXUh_GmWHc,OStde9RVE9A,Vp9TrQmU-aU,NvwIlLZw7XI,LOqwVB0SA0s,3b6LKwbqwDQ,zdT7p6EY4Vw,4pPvgCseqqI&loop=1&autoplay=1&mute=1&rel=0';function setVideoBox(lang){var fr=document.getElementById('video-box-fr'),en=document.getElementById('video-box-en');if(!fr||!en)return;var showFr=lang!=='en';fr.style.display=showFr?'':'none';en.style.display=showFr?'none':'';var f=document.getElementById('video-frame-fr'),e=document.getElementById('video-frame-en');if(showFr){if(!f.getAttribute('src'))f.src=VIDEO_FR;e.removeAttribute('src');}else{if(!e.getAttribute('src'))e.src=VIDEO_EN;f.removeAttribute('src');}}function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-fr]').forEach(function(el){el.textContent=el.dataset[lang]});document.getElementById('btn-fr').classList.toggle('active',lang==='fr');document.getElementById('btn-en').classList.toggle('active',lang==='en');setVideoBox(lang);localStorage.setItem('lang',lang);var shareText=lang==='fr'?'The Fame Corporation — Construire l\'avenir par l\'innovation, l\'intégrité et l\'excellence.':'The Fame Corporation — Building the future through innovation, integrity, and excellence.';var portalUrl='https://thefamecorporation.github.io/thefamecorporation/';document.getElementById('share-x').href='https://twitter.com/intent/tweet?url='+encodeURIComponent(portalUrl)+'&text='+encodeURIComponent(shareText);}
+var VIDEO_FR='https://www.youtube-nocookie.com/embed/drGBSWma_-A?playlist=drGBSWma_-A,sX2vOPVfgaI,E_a2E7OYhUg,gWlXDowjXic,d_PuuVId3TE,1u6HuRFhd8M,2DX0ffH3lvc,Ux3-q8x_7Y4&loop=1&autoplay=1&mute=1&rel=0&enablejsapi=1';var VIDEO_EN='https://www.youtube-nocookie.com/embed/drGBSWma_-A?playlist=drGBSWma_-A,B3cdzWWLySk,L9wxvGOqntg,1kMzTMeSaso,9ZvHLUsVyfQ,tvmta9tFPo0,Z4-rbE5cr6o,oAAeuUEaGtY,FungFWJWsRY,UqeYZsRjTAo,giJa-CqX-sE,UkISybbBhCw,heb07wAc0dE,gfegI-9Cny0,yHlqrpR1JAQ,4IXUh_GmWHc,OStde9RVE9A,Vp9TrQmU-aU,NvwIlLZw7XI,LOqwVB0SA0s,3b6LKwbqwDQ,zdT7p6EY4Vw,4pPvgCseqqI&loop=1&autoplay=1&mute=1&rel=0&enablejsapi=1';var VISION_FR='assets/videos/vision-futur-fr.mp4';var VISION_EN='assets/videos/vision-futur-en.mp4';function setVisionBox(lang){var fr=document.getElementById('vision-box-fr'),en=document.getElementById('vision-box-en');if(!fr||!en)return;var showFr=lang!=='en';fr.style.display=showFr?'':'none';en.style.display=showFr?'none':'';var f=document.getElementById('vision-frame-fr'),e=document.getElementById('vision-frame-en');if(showFr){if(!f.getAttribute('src'))f.src=VISION_FR;e.removeAttribute('src');if(f.paused)f.play().catch(function(){});}else{if(!e.getAttribute('src'))e.src=VISION_EN;f.removeAttribute('src');if(e.paused)e.play().catch(function(){});}}function setVideoBox(lang){var fr=document.getElementById('video-box-fr'),en=document.getElementById('video-box-en');if(!fr||!en)return;var showFr=lang!=='en';fr.style.display=showFr?'':'none';en.style.display=showFr?'none':'';var f=document.getElementById('video-frame-fr'),e=document.getElementById('video-frame-en');if(showFr){if(!f.getAttribute('src'))f.src=VIDEO_FR;e.removeAttribute('src');}else{if(!e.getAttribute('src'))e.src=VIDEO_EN;f.removeAttribute('src');}}function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-fr]').forEach(function(el){el.textContent=el.dataset[lang]});document.getElementById('btn-fr').classList.toggle('active',lang==='fr');document.getElementById('btn-en').classList.toggle('active',lang==='en');setVideoBox(lang);setVisionBox(lang);localStorage.setItem('lang',lang);var shareText=lang==='fr'?'The Fame Corporation — Construire l\'avenir par l\'innovation, l\'intégrité et l\'excellence.':'The Fame Corporation — Building the future through innovation, integrity, and excellence.';var portalUrl='https://thefamecorporation.github.io/thefamecorporation/';document.getElementById('share-x').href='https://twitter.com/intent/tweet?url='+encodeURIComponent(portalUrl)+'&text='+encodeURIComponent(shareText);}
 function copyLink(){var url='https://thefamecorporation.github.io/thefamecorporation/';var btn=document.getElementById('copy-link');var done=document.documentElement.lang==='en'?'Link copied!':'Lien copié !';function ok(){btn.textContent=done;setTimeout(function(){setLang(document.documentElement.lang);},2000);}function fallback(){var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,fallback);}else{fallback();}}
 var saved=localStorage.getItem('lang');if(saved==='en'){setLang('en')}
 </script>
 <script src="assets/omega-live.js"></script>
+<script src="assets/fame-panels.js" defer></script>
+<button id="video-ad-btn" class="btn video-ad-btn" onclick="openVideoAd()" data-fr="▶ Regarder la pub" data-en="▶ Watch the ad">▶ Regarder la pub</button>
+<div id="video-ad-modal" class="video-ad-modal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeVideoAd()">
+  <div class="video-ad-box">
+    <button class="video-ad-close" onclick="closeVideoAd()" aria-label="Fermer">×</button>
+    <button class="sound-toggle" data-sound-for="video-ad-player" data-fr-off="Son : coupé" data-fr-on="Son : activé" data-en-off="Sound: off" data-en-on="Sound: on">Son : coupé</button>
+    <video id="video-ad-player" controls playsinline preload="none" onended="videoAdNext()"></video>
+    <div class="video-ad-caption" id="video-ad-caption"></div>
+  </div>
+</div>
+<script>
+var VIDEO_AD_FR=["video-pub-fame-corporation-fr.mp4"];
+var VIDEO_AD_EN=["video-pub-fame-corporation-en.mp4"];
+var VIDEO_AD_TITLES_FR=["The Fame Corporation — Construire l'avenir"];
+var VIDEO_AD_TITLES_EN=["The Fame Corporation — Building the future"];
+var videoAdIndex=0;
+function videoAdList(){return document.documentElement.lang==='en'?VIDEO_AD_EN:VIDEO_AD_FR;}
+function videoAdTitles(){return document.documentElement.lang==='en'?VIDEO_AD_TITLES_EN:VIDEO_AD_TITLES_FR;}
+function videoAdSetCaption(){var c=document.getElementById('video-ad-caption');if(c)c.textContent=videoAdTitles()[videoAdIndex]||'';}
+function openVideoAd(){var m=document.getElementById('video-ad-modal'),v=document.getElementById('video-ad-player');videoAdIndex=0;v.muted=true;v.src='assets/videos/'+videoAdList()[0];videoAdSetCaption();m.style.display='flex';v.load();v.play().catch(function(){});}
+function closeVideoAd(){var m=document.getElementById('video-ad-modal'),v=document.getElementById('video-ad-player');if(!m)return;if(typeof soundFind==='function'){var pb=soundFind('video-ad-player');if(pb&&pb.on)soundSetBox(pb,false);}v.pause();v.removeAttribute('src');v.load();m.style.display='none';}
+function videoAdNext(){var l=videoAdList();videoAdIndex=(videoAdIndex+1)%l.length;var v=document.getElementById('video-ad-player');v.src='assets/videos/'+l[videoAdIndex];videoAdSetCaption();v.play().catch(function(){});}
+function updateVideoAd(){var m=document.getElementById('video-ad-modal');if(!m||m.style.display==='none')return;var v=document.getElementById('video-ad-player');var t=v.currentTime,wasPaused=v.paused;var l=videoAdList();if(videoAdIndex>=l.length)videoAdIndex=0;v.src='assets/videos/'+l[videoAdIndex];videoAdSetCaption();v.currentTime=t;if(!wasPaused)v.play().catch(function(){});}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVideoAd();});
+new MutationObserver(function(mutations){for(var i=0;i<mutations.length;i++){if(mutations[i].attributeName==='lang'){updateVideoAd();break;}}}).observe(document.documentElement,{attributes:true});
+</script>
+<script>
+/* Gestionnaire de son unique : UNE SEULE boîte avec le son à la fois.
+   Le son ne s'active QUE par un clic du visiteur (bouton « Son » ou clic
+   sur la vidéo). AUCUNE réactivation automatique au chargement ou au geste.
+   Quand le son s'active sur une boîte, toutes les autres se coupent. */
+var soundBoxes=[];
+function soundFind(id){for(var i=0;i<soundBoxes.length;i++)if(soundBoxes[i].id===id)return soundBoxes[i];return null;}
+function soundRegister(id){var el=document.getElementById(id);if(!el)return null;var btn=document.querySelector('.sound-toggle[data-sound-for="'+id+'"]');var box={id:id,kind:el.tagName==='VIDEO'?'video':'yt',el:el,btn:btn,on:false,player:null,wantOn:false};soundBoxes.push(box);if(box.kind==='video'){el.addEventListener('click',function(e){var r=el.getBoundingClientRect();if(e.clientY>r.bottom-48)return;var wasPlaying=!el.paused;soundToggleFor(id);setTimeout(function(){if(wasPlaying&&el.paused)el.play().catch(function(){});},0);});el.addEventListener('volumechange',function(){soundSyncVideo(box);});}if(btn)btn.addEventListener('click',function(e){e.stopPropagation();soundToggleFor(id);});return box;}
+function soundSyncVideo(box){var sounding=!box.el.muted&&box.el.volume>0;if(sounding!==box.on)soundSetBox(box,sounding);}
+function soundSetBox(box,on){if(on){soundBoxes.forEach(function(b){if(b!==box&&b.on)soundSetBox(b,false);});}box.on=on;if(box.kind==='video'){box.el.muted=!on;if(on){box.el.volume=1;box.el.play().catch(function(){});}}else{if(box.player){try{if(on){box.player.unMute();box.player.setVolume(100);box.player.playVideo();}else{box.player.mute();}}catch(_){}}else box.wantOn=on;}soundRefreshLabels();}
+function soundToggleFor(id){var box=soundFind(id);if(!box)return;if(!box.on&&box.kind==='yt')soundYTEnsure(box);soundSetBox(box,!box.on);}
+function soundRefreshLabels(){var lang=document.documentElement.lang==='en'?'en':'fr';soundBoxes.forEach(function(b){if(!b.btn)return;b.btn.textContent=b.on?b.btn.getAttribute('data-'+lang+'-on'):b.btn.getAttribute('data-'+lang+'-off');});}
+function soundYTEnsure(box){if(box.player)return;if(!window.YT||!YT.Player){soundYTLoad();return;}try{box.player=new YT.Player(box.el,{events:{onReady:function(e){if(box.wantOn){box.wantOn=false;try{e.target.unMute();e.target.setVolume(100);e.target.playVideo();}catch(_){}}}}});}catch(_){}}
+function soundYTLoad(){if(document.querySelector('script[src*="youtube.com/iframe_api"]'))return;var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);}
+window.onYouTubeIframeAPIReady=function(){soundBoxes.forEach(function(b){if(b.kind==='yt'&&b.el.getAttribute('src'))soundYTEnsure(b);});};
+new MutationObserver(function(muts){muts.forEach(function(m){if(m.type!=='attributes'||m.attributeName!=='src')return;var box=soundFind(m.target.id);if(box&&box.kind==='yt'&&m.target.getAttribute('src'))soundYTEnsure(box);});}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['src']});
+setInterval(function(){soundBoxes.forEach(function(b){if(b.kind!=='yt'||!b.player)return;var sounding=false;try{sounding=!b.player.isMuted();}catch(_){}if(sounding!==b.on)soundSetBox(b,sounding);});},1000);
+new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){if(muts[i].attributeName==='lang'){soundRefreshLabels();break;}}}).observe(document.documentElement,{attributes:true});
+soundRegister('video-frame-fr');
+soundRegister('video-frame-en');
+soundRegister('vision-frame-fr');
+soundRegister('vision-frame-en');
+soundRegister('video-ad-player');
+soundRefreshLabels();
+</script>
+<script>
+// Dernière mise à jour automatique (document.lastModified, repli : data-last-update)
+(function(){var el=document.getElementById('last-update-date');if(!el)return;var d=null;var lm=document.lastModified;if(lm){var p=new Date(lm);if(!isNaN(p))d=p;}if(!d){var f=el.getAttribute('data-last-update');if(f){var q=new Date(f+'T00:00:00');if(!isNaN(q))d=q;}}if(!d)return;var lang=document.documentElement.lang||'fr';try{el.textContent=d.toLocaleDateString(lang==='en'?'en-CA':'fr-CA',{day:'numeric',month:'long',year:'numeric'});}catch(e){el.textContent=d.toISOString().slice(0,10);}})();
+</script>
+<script>
+// Navigation par sections (ajout 2026-12-03) : une seule unité visible à la fois.
+// N'utilise que des classes/attributs data-nav-* dédiés ; ne touche à aucun id ni fonction existante.
+(function(){
+  var units=Array.prototype.slice.call(document.querySelectorAll('[data-nav-section]'));
+  if(!units.length) return;
+  var bySlug={}; units.forEach(function(u){bySlug[u.getAttribute('data-nav-section')]=u;});
+  var btn=document.getElementById('fsnav-btn'), panel=document.getElementById('fsnav-panel'), overlay=document.getElementById('fsnav-overlay');
+  var items=Array.prototype.slice.call(panel.querySelectorAll('[data-nav-target]'));
+  function openPanel(){panel.classList.add('fsnav-open');overlay.classList.add('fsnav-open');btn.setAttribute('aria-expanded','true');}
+  function closePanel(){panel.classList.remove('fsnav-open');overlay.classList.remove('fsnav-open');btn.setAttribute('aria-expanded','false');}
+  function show(slug,scroll){
+    var target=bySlug[slug]; if(!target) return;
+    units.forEach(function(u){u.classList.toggle('fsnav-hidden',u!==target);});
+    items.forEach(function(it){
+      var on=it.getAttribute('data-nav-target')===slug;
+      it.classList.toggle('fsnav-active',on);
+      if(on){it.setAttribute('aria-current','true');}else{it.removeAttribute('aria-current');}
+    });
+    closePanel();
+    if(scroll!==false){window.scrollTo(0,0);}
+  }
+  btn.addEventListener('click',function(){if(panel.classList.contains('fsnav-open')){closePanel();}else{openPanel();}});
+  overlay.addEventListener('click',closePanel);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePanel();}});
+  items.forEach(function(it){it.addEventListener('click',function(){show(it.getAttribute('data-nav-target'));});});
+  // Les ancres existantes (#about, #videos, ...) affichent aussi la bonne section.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a) return;
+    var slug=a.getAttribute('href').slice(1);
+    if(bySlug[slug]){e.preventDefault();show(slug);}
+  });
+  // Section initiale : ancre de l'URL si elle désigne une unité, sinon la première.
+  var first=units[0].getAttribute('data-nav-section');
+  var initial=(window.location.hash&&bySlug[window.location.hash.slice(1)])?window.location.hash.slice(1):first;
+  show(initial,false);
+})();
+</script>
 </body>
 </html>
