@@ -1,17 +1,26 @@
 /* omega-live.js — vérifications en direct des portails Fame Software.
+ * Version canonique unique (3 déc. 2026) : le même fichier sert les
+ * 3 portails qui l'utilisent (Fame Software, The Fame Corporation,
+ * R3R Production). Ne pas réécrire une copie locale : toute correction
+ * se fait ici et se propage aux 3 portails.
  *
  * Ce que fait ce fichier (et rien d'autre) :
- *  1. Joignabilité des 6 applis et des portails : chaque <span data-reach="URL">
- *     est vérifié par une requête HEAD vers l'adresse (même origine,
- *     GitHub Pages) et passe à « En ligne » ou « Indisponible ».
- *  2. Badge OMEGA AI (#omega-badge) + capacités (#omega-caps) : lus en direct
- *     sur le vrai serveur Cloudflare (/api/health puis /api/omega/capabilities),
- *     avec repli automatique principal -> secours. Les POST ne vont jamais
- *     sur le secours. Chaque capacité affiche son propre état :
- *     en direct, dégradé (quota Workers AI épuisé), à venir (chansons, vidéo)
- *     ou indisponible.
- *  3. Filet de sécurité : passé 12 s, tout état encore en attente est résolu en « Indisponible » —
- *     aucun état d'attente ne reste visible une fois la page chargée.
+ *  1. Joignabilité des 6 applis et des portails : chaque indicateur
+ *     (<span data-reach="URL"> ou <div class="reach"
+ *     data-reach-url="URL">) est vérifié par une requête HEAD vers
+ *     l'adresse (même origine, GitHub Pages) et passe à « En ligne »
+ *     ou « Indisponible » sous 8 s (délai d'expiration).
+ *  2. Badge OMEGA AI (#omega-badge) + capacités (#omega-caps) : lus en
+ *     direct sur le vrai serveur Cloudflare (/api/health puis
+ *     /api/omega/capabilities), avec repli automatique principal ->
+ *     secours. Les POST ne vont jamais sur le secours. Santé et
+ *     capacités sont vérifiées indépendamment : un échec des capacités
+ *     ne marque pas le badge hors ligne à tort. Chaque capacité
+ *     affiche son propre état : en direct, dégradé (quota Workers AI
+ *     épuisé), à venir (chansons, vidéo) ou indisponible.
+ *  3. Filet de sécurité : passé 12 s, tout état encore en attente est
+ *     résolu en « Indisponible » — aucun état d'attente ne reste
+ *     visible une fois la page chargée.
  *
  * Ce que ce fichier ne fait JAMAIS : toucher aux prix, aux compteurs bêta,
  * aux statistiques d'artistes, aux versions ou aux listes d'actualités.
@@ -63,23 +72,43 @@
     return (document.documentElement.lang || "fr").indexOf("en") === 0 ? "en" : "fr";
   }
 
-  /* 1) Joignabilité des applis et portails (spans data-reach). */
+  /* 1) Joignabilité des applis et portails.
+   * Deux formes existent : <span data-reach="URL"> (Corporation, R3R)
+   * et <div class="reach" data-reach-url="URL"> (Fame Software).
+   * Chaque état se résout en « En ligne » ou « Indisponible » sous 8 s
+   * (délai d'expiration) — jamais d'état d'attente affiché une fois la
+   * page chargée. */
   function checkReach() {
-    var spans = document.querySelectorAll("[data-reach]");
-    Array.prototype.forEach.call(spans, function (span) {
-      var url = span.getAttribute("data-reach");
+    var nodes = document.querySelectorAll("[data-reach-url], [data-reach]");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var url = node.getAttribute("data-reach-url") || node.getAttribute("data-reach");
       if (!url) return;
-      timedFetch(url, TIMEOUT_MS, { method: "HEAD" }).then(function (r) {
-        if (r.ok) {
-          span.textContent = lang() === "en" ? "● Online" : "● En ligne";
-          span.style.color = "#22c55e";
+      var en = lang() === "en";
+      var txt = node.querySelector(".reach-text");
+      var isReachDiv = !!txt || (node.className && String(node.className).indexOf("reach") !== -1);
+      function setState(ok, status) {
+        if (isReachDiv) {
+          var t = txt || node;
+          t.textContent = "Site : " + (en ? (ok ? "Online" : "Unavailable") : (ok ? "En ligne" : "Indisponible"));
+          node.classList.remove("is-ok", "is-bad");
+          node.classList.add(ok ? "is-ok" : "is-bad");
+        } else if (ok) {
+          node.textContent = en ? "● Online" : "● En ligne";
+          node.style.color = "#22c55e";
         } else {
-          span.textContent = (lang() === "en" ? "● Unavailable (" : "● Indisponible (") + r.status + ")";
-          span.style.color = "#ef4444";
+          node.textContent = (en ? "● Unavailable (" : "● Indisponible (") + status + ")";
+          node.style.color = "#ef4444";
         }
+      }
+      timedFetch(url, TIMEOUT_MS, { method: "HEAD" }).then(function (r) {
+        setState(r.ok, r.status);
       }).catch(function () {
-        span.textContent = lang() === "en" ? "● Unavailable" : "● Indisponible";
-        span.style.color = "#ef4444";
+        if (isReachDiv) {
+          setState(false, 0);
+        } else {
+          node.textContent = en ? "● Unavailable" : "● Indisponible";
+          node.style.color = "#ef4444";
+        }
       });
     });
   }
@@ -115,16 +144,18 @@
       }
     }
 
-    /* Un état par capacité, lu sur le serveur — jamais un état en attente. */
+    /* Un état par capacité, lu sur le serveur — jamais un état en attente.
+       Clé (pas libellé) : live -> En ligne, degraded -> Dégradé (quota
+       Workers AI épuisé), unavailable -> Indisponible, sauf Chansons et
+       Vidéo, déjà annoncées « à venir » sur la page. */
     function capState(key, status) {
       var en = lang() === "en";
-      if (status === "live") return " ✓";
-      if (status === "degraded") return en ? " — degraded" : " — dégradé";
+      if (status === "live") return { text: en ? "Online" : "En ligne", cls: "cap is-live" };
+      if (status === "degraded") return { text: en ? "Degraded" : "Dégradé", cls: "cap is-demo" };
       if (status === "unavailable" && (key === "songs" || key === "video")) {
-        return en ? " — coming soon" : " — à venir";
+        return { text: en ? "Coming soon" : "À venir", cls: "cap is-local" };
       }
-      if (status === "unavailable") return en ? " — unavailable" : " — indisponible";
-      return status ? " — " + status : (en ? " — unavailable" : " — indisponible");
+      return { text: en ? "Unavailable" : "Indisponible", cls: "cap is-off" };
     }
 
     function renderCaps(items) {
@@ -132,58 +163,94 @@
       caps.innerHTML = "";
       if (!items.length) {
         var none = document.createElement("span");
-        none.className = "cap";
+        none.className = "cap is-off";
         none.textContent = lang() === "en" ? "Capabilities: unavailable" : "Capacités : indisponible";
         caps.appendChild(none);
         return;
       }
       items.forEach(function (x) {
         if (!x || !x.label) return;
+        var st = capState(x.key || "", x.status || "");
         var s = document.createElement("span");
-        s.className = "cap";
-        s.textContent = x.label + capState(x.key || "", x.status || "");
+        s.className = st.cls;
+        s.textContent = x.label + " · " + st.text;
         caps.appendChild(s);
       });
     }
 
+    /* Repli si la vérification en direct échoue : les pastilles statiques
+       .cap[data-cap] passent à un état résolu (Indisponible, sauf Chansons
+       et Vidéo, déjà annoncées « à venir »), sans état d'attente. */
+    function fallbackCaps() {
+      if (!caps) return;
+      var spans = caps.querySelectorAll(".cap[data-cap]");
+      if (!spans.length) return;
+      Array.prototype.forEach.call(spans, function (sp) {
+        var key = sp.getAttribute("data-cap");
+        var state = sp.querySelector(".cap-state");
+        if (!state) return;
+        if (key === "songs" || key === "video") {
+          state.textContent = lang() === "en" ? "Coming soon" : "À venir";
+          sp.className = "cap is-local";
+        } else {
+          state.textContent = lang() === "en" ? "Unavailable" : "Indisponible";
+          sp.className = "cap is-off";
+        }
+      });
+    }
+
+    /* Santé et capacités vérifiées indépendamment : un échec des
+       capacités ne doit pas marquer le badge hors ligne à tort. */
     fetchServerJSON("/api/health").then(function (h) {
       setBadge(true, h.version || null);
-      return fetchServerJSON("/api/omega/capabilities");
-    }).then(function (c) {
-      var items = [];
-      var raw = (c && c.capabilities) || c || {};
-      if (Array.isArray(raw)) {
-        items = raw.map(function (x) {
-          if (typeof x === "string") return { key: x, label: x, status: "" };
-          return { key: x.key || x.id || x.name || "", label: x.label || x.name || "", status: x.status || "" };
-        });
-      } else if (raw && typeof raw === "object") {
-        items = Object.keys(raw).map(function (k) {
-          var v = raw[k];
-          if (typeof v === "string") return { key: k, label: k, status: v };
-          return { key: k, label: (v && v.label) || k, status: (v && v.status) || "" };
-        });
-      }
-      renderCaps(items);
     }).catch(function () {
       setBadge(false, null);
-      renderCaps([]);
     });
+    if (caps) {
+      fetchServerJSON("/api/omega/capabilities").then(function (c) {
+        var items = [];
+        var raw = (c && c.capabilities) || c || {};
+        if (Array.isArray(raw)) {
+          items = raw.map(function (x) {
+            if (typeof x === "string") return { key: x, label: x, status: "" };
+            return { key: x.key || x.id || x.name || "", label: x.label || x.name || "", status: x.status || "" };
+          });
+        } else if (raw && typeof raw === "object") {
+          items = Object.keys(raw).map(function (k) {
+            var v = raw[k];
+            if (typeof v === "string") return { key: k, label: k, status: v };
+            return { key: k, label: (v && v.label) || k, status: (v && v.status) || "" };
+          });
+        }
+        renderCaps(items);
+      }).catch(function () {
+        fallbackCaps();
+      });
+    }
   }
 
   /* 3) Filet de sécurité : aucun état en attente ne survit au chargement. */
   function safetyNet() {
-    var spans = document.querySelectorAll("[data-reach]");
-    Array.prototype.forEach.call(spans, function (span) {
-      if (span.textContent.indexOf("Vérification") !== -1 || span.textContent.indexOf("Checking") !== -1) {
-        span.textContent = lang() === "en" ? "● Unavailable" : "● Indisponible";
-        span.style.color = "#ef4444";
+    var en = lang() === "en";
+    var nodes = document.querySelectorAll("[data-reach-url], [data-reach]");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var t = node.textContent || "";
+      if (t.indexOf("Vérification") === -1 && t.indexOf("Checking") === -1) return;
+      var txt = node.querySelector(".reach-text");
+      if (txt || (node.className && String(node.className).indexOf("reach") !== -1)) {
+        var target = txt || node;
+        target.textContent = "Site : " + (en ? "Unavailable" : "Indisponible");
+        node.classList.remove("is-ok");
+        node.classList.add("is-bad");
+      } else {
+        node.textContent = en ? "● Unavailable" : "● Indisponible";
+        node.style.color = "#ef4444";
       }
     });
     var badge = document.getElementById("omega-badge");
     if (badge && badge.textContent.indexOf("Vérification") !== -1) {
       var txt = badge.querySelector(".badge-text") || badge.querySelectorAll("span")[1] || badge;
-      txt.textContent = "OMEGA AI — " + (lang() === "en" ? "Unavailable" : "Indisponible");
+      txt.textContent = "OMEGA AI — " + (en ? "Unavailable" : "Indisponible");
       var dot = badge.querySelector(".dot");
       if (dot) dot.className = "dot dot-off";
     }
@@ -191,8 +258,8 @@
     if (caps && caps.textContent.indexOf("vérification") !== -1) {
       caps.innerHTML = "";
       var s = document.createElement("span");
-      s.className = "cap";
-      s.textContent = lang() === "en" ? "Capabilities: unavailable" : "Capacités : indisponible";
+      s.className = "cap is-off";
+      s.textContent = en ? "Capabilities: unavailable" : "Capacités : indisponible";
       caps.appendChild(s);
     }
   }
