@@ -283,7 +283,7 @@ footer p{margin:14px 0}
 <!-- Données : meilleure note individuelle par application, rondes R1 à R13. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 et R12 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). -->
 <!-- Règle de Steve (1er déc. 13:23) : chaque application affiche sa MEILLEURE note individuelle + seulement l'IA qui l'a donnée. -->
 <!-- Règle durable : à chaque ronde, si une note individuelle dépasse la meilleure actuelle, mettre à jour la note et l'IA affichées. -->
-<!-- Meilleures notes (règle à cliquet : une note affichée ne baisse jamais) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). R13 a dépassé l'ancienne meilleure pour Relay, MarketPulse, Business Ultimum et WB1 ; OMEGA AI 7/10 (R13) et Bunkers OS 6,5/10 (R13) restent sous leurs meilleures affichées. -->
+<!-- Meilleures notes (règle à cliquet : une note affichée ne baisse jamais) : Relay 10,0 — testeur Performance (R13) ; MarketPulse 8,5 — testeur Performance (R13) ; Business Ultimum 9,0 — testeur Performance (R13) ; OMEGA AI 8,5 — Copilot et Perplexity (R6 et R12) ; Bunkers OS 9,0 — Perplexity et ChatGPT (R8) ; WB1 10,0 — testeur Performance (R13). R13 a dépassé l'ancienne meilleure pour Relay, MarketPulse, Business Ultimum et WB1 ; OMEGA AI 7/10 (R13) et Bunkers OS 6,5/10 (R13) restent sous leurs meilleures affichées. R14–R34 : meilleures inchangées (figées, décision de Steve du 3 décembre 2026) ; notes individuelles ≥ 8,0 listées dans le bloc « Toutes les notes individuelles ≥ 8,0 / 10 ». -->
 <style>
   .avis-ia{max-width:1100px;margin:2rem auto;padding:2rem;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
   .avis-ia__intro{max-width:70ch}
@@ -295,12 +295,18 @@ footer p{margin:14px 0}
   .avis-ia__carte h3{margin:0 0 .75rem;font-size:1.1rem}
   .avis-ia__badge{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#fef3c7;color:#92400e;font-weight:700}
   .avis-ia__methode{margin-top:2rem;font-size:.9rem;color:#4b5563}
+  .avis-ia__toutes-notes{font-size:.85rem;margin-top:2rem}
+  .avis-ia__toutes-notes h3{font-size:1rem;margin:0 0 .5rem}
+  .avis-ia__toutes-notes h4{font-size:.9rem;margin:1.25rem 0 .35rem}
+  .avis-ia__toutes-notes table{width:100%;border-collapse:collapse;background:#fff;color:#000}
+  .avis-ia__toutes-notes th,.avis-ia__toutes-notes td{border:1px solid #d1d5db;padding:.3rem .5rem;text-align:left}
+  .avis-ia__toutes-notes th{background:#f3f4f6;color:#111827}
   .paliers-prix{margin-top:1rem;font-size:.92rem;line-height:1.5}
   .paliers-prix p{margin:.5rem 0}
 </style>
 <section data-nav-section="avis-beta-testeurs-ia" id="avis-beta-testeurs-ia" class="avis-ia" aria-labelledby="avis-ia-titre" lang="fr-CA">
   <h2 id="avis-ia-titre">Avis des bêta-testeurs IA</h2>
-  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 2 décembre 2026. Chaque application affiche sa meilleure note individuelle reçue lors des rondes R1 à R13, avec l'IA qui l'a donnée.</p>
+  <p class="avis-ia__intro">Retour des bêta-testeurs IA sur nos applications, mis à jour le 3 décembre 2026. Chaque application affiche sa meilleure note individuelle (référence figée, rondes R1 à R13), avec l'IA qui l'a donnée. Toutes les notes individuelles ≥ 8,0 / 10 des rondes R1 à R34 sont listées ci-dessous.</p>
   <div class="avis-ia__compteur">
     <p><strong>6 / 100</strong> bêta-testeurs — 6&nbsp;% de l'objectif</p>
     <div class="avis-ia__barre" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="100" aria-label="Bêta-testeurs inscrits : 6 sur 100"><div class="avis-ia__remplissage"></div></div>
@@ -317,13 +323,338 @@ footer p{margin:14px 0}
       <li class="avis-ia__carte"><h3>WB1</h3><p>10,0 / 10 — Meilleure note donnée par le testeur Performance (ronde R13)</p></li>
     </ul>
   </noscript>
-  <p class="avis-ia__methode">Méthodologie : meilleure note individuelle par application sur les rondes R1 à R13. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11, R12 et R13 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur). À chaque ronde, si une note individuelle dépasse la meilleure actuelle, la note et l'IA affichées sont mises à jour — une note affichée ne baisse jamais. Rondes R11, R12 et R13, moyennes sur 5 testeurs (ces moyennes ne remplacent pas les meilleures notes ci-dessus) : R11 — OMEGA AI 6,0 ; Relay 4,8 ; MarketPulse 4,8 ; Business Ultimum 4,8 ; Bunkers OS 4,0 ; WB1 3,6. R12 — Business Ultimum 6,4 ; Relay 5,8 ; Bunkers OS 5,4 ; OMEGA AI 5,2 ; MarketPulse 4,8 ; WB1 4,6. R13 — Business Ultimum 6,8 ; Relay 6,0 ; Bunkers OS 5,9 ; MarketPulse 5,7 ; OMEGA AI 5,6 ; WB1 5,0. Données du 2 décembre 2026.</p>
+<div class="avis-ia__toutes-notes">
+<h3>Toutes les notes individuelles &ge; 8,0 / 10 (R1&ndash;R34)</h3>
+<p>291 notes individuelles &ge; 8,0 / 10, toutes rondes confondues (Relay 48 &middot; MarketPulse 46 &middot; Business Ultimum 52 &middot; OMEGA AI 54 &middot; Bunkers OS 47 &middot; WB1 44). Ce sont des notes individuelles donn&eacute;es par un seul testeur &agrave; une ronde pr&eacute;cise &mdash; jamais des moyennes.</p>
+<h4>Relay &mdash; 48 notes &ge; 8,0 / 10</h4>
+<table>
+<thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
+<tbody>
+<tr><td>10,0 / 10</td><td>Performance</td><td>R13</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R16</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R17</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R26</td></tr>
+<tr><td>8,3 / 10</td><td>Sécurité</td><td>R26</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R26</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R27</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R29</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R30</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R31</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R16</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R17</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R19</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R25</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R25</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R26</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R28</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R28</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R29</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R29</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R30</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R30</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R31</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R31</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Portails</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R34</td></tr>
+</tbody></table>
+<h4>MarketPulse &mdash; 46 notes &ge; 8,0 / 10</h4>
+<table>
+<thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
+<tbody>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R23</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R24</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R25</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R13</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R27</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R27</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R28</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R29</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R29</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R30</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R30</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R31</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R31</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R32</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R32</td></tr>
+<tr><td>8,5 / 10</td><td>Portails</td><td>R32</td></tr>
+<tr><td>8,4 / 10</td><td>Fonctionnalités</td><td>R32</td></tr>
+<tr><td>8,3 / 10</td><td>UX</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R16</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R25</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R26</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R26</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R33</td></tr>
+</tbody></table>
+<h4>Business Ultimum &mdash; 52 notes &ge; 8,0 / 10</h4>
+<table>
+<thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
+<tbody>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R13</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R24</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R25</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R29</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R30</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R31</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R26</td></tr>
+<tr><td>8,4 / 10</td><td>UX</td><td>R32</td></tr>
+<tr><td>8,4 / 10</td><td>Performance</td><td>R32</td></tr>
+<tr><td>8,4 / 10</td><td>Portails</td><td>R32</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R26</td></tr>
+<tr><td>8,2 / 10</td><td>UX</td><td>R27</td></tr>
+<tr><td>8,2 / 10</td><td>Fonctionnalités</td><td>R28</td></tr>
+<tr><td>8,2 / 10</td><td>Fonctionnalités</td><td>R29</td></tr>
+<tr><td>8,2 / 10</td><td>Fonctionnalités</td><td>R30</td></tr>
+<tr><td>8,2 / 10</td><td>Fonctionnalités</td><td>R31</td></tr>
+<tr><td>8,2 / 10</td><td>Fonctionnalités</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R16</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R16</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R25</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R25</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R26</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R28</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R29</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R30</td></tr>
+</tbody></table>
+<h4>OMEGA AI &mdash; 54 notes &ge; 8,0 / 10</h4>
+<table>
+<thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
+<tbody>
+<tr><td>9,0 / 10</td><td>UX</td><td>R25</td></tr>
+<tr><td>9,0 / 10</td><td>Sécurité</td><td>R25</td></tr>
+<tr><td>8,7 / 10</td><td>Sécurité</td><td>R26</td></tr>
+<tr><td>8,7 / 10</td><td>UX</td><td>R30</td></tr>
+<tr><td>8,7 / 10</td><td>Fonctionnalités</td><td>R30</td></tr>
+<tr><td>8,7 / 10</td><td>UX</td><td>R32</td></tr>
+<tr><td>8,7 / 10</td><td>Performance</td><td>R32</td></tr>
+<tr><td>8,7 / 10</td><td>Fonctionnalités</td><td>R32</td></tr>
+<tr><td>8,7 / 10</td><td>Portails</td><td>R32</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R26</td></tr>
+<tr><td>8,6 / 10</td><td>Fonctionnalités</td><td>R26</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R27</td></tr>
+<tr><td>8,6 / 10</td><td>Fonctionnalités</td><td>R27</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,6 / 10</td><td>Fonctionnalités</td><td>R28</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R29</td></tr>
+<tr><td>8,6 / 10</td><td>Fonctionnalités</td><td>R29</td></tr>
+<tr><td>8,6 / 10</td><td>UX</td><td>R31</td></tr>
+<tr><td>8,6 / 10</td><td>Fonctionnalités</td><td>R31</td></tr>
+<tr><td>8,5 / 10</td><td>Copilot</td><td>R6</td></tr>
+<tr><td>8,5 / 10</td><td>Perplexity</td><td>R12</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R33</td></tr>
+<tr><td>8,3 / 10</td><td>UX</td><td>R33</td></tr>
+<tr><td>8,3 / 10</td><td>Portails</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R34</td></tr>
+</tbody></table>
+<h4>Bunkers OS &mdash; 47 notes &ge; 8,0 / 10</h4>
+<table>
+<thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
+<tbody>
+<tr><td>9,5 / 10</td><td>Performance</td><td>R24</td></tr>
+<tr><td>9,5 / 10</td><td>Performance</td><td>R25</td></tr>
+<tr><td>9,5 / 10</td><td>Performance</td><td>R26</td></tr>
+<tr><td>9,0 / 10</td><td>Perplexity</td><td>R8</td></tr>
+<tr><td>9,0 / 10</td><td>ChatGPT</td><td>R8</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R23</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R23</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R24</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R25</td></tr>
+<tr><td>8,9 / 10</td><td>Sécurité</td><td>R26</td></tr>
+<tr><td>8,8 / 10</td><td>UX</td><td>R32</td></tr>
+<tr><td>8,8 / 10</td><td>Performance</td><td>R32</td></tr>
+<tr><td>8,8 / 10</td><td>Portails</td><td>R32</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R26</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R27</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R27</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R28</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R29</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R29</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R30</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R30</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R31</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R31</td></tr>
+<tr><td>8,5 / 10</td><td>Fonctionnalités</td><td>R32</td></tr>
+<tr><td>8,1 / 10</td><td>UX</td><td>R33</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R16</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R20</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R23</td></tr>
+</tbody></table>
+<h4>WB1 &mdash; 44 notes &ge; 8,0 / 10</h4>
+<table>
+<thead><tr><th>Note individuelle</th><th>Testeur</th><th>Ronde</th></tr></thead>
+<tbody>
+<tr><td>10,0 / 10</td><td>Performance</td><td>R13</td></tr>
+<tr><td>9,5 / 10</td><td>Performance</td><td>R25</td></tr>
+<tr><td>9,5 / 10</td><td>Performance</td><td>R26</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R16</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R17</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R24</td></tr>
+<tr><td>9,0 / 10</td><td>Performance</td><td>R24</td></tr>
+<tr><td>9,0 / 10</td><td>UX</td><td>R25</td></tr>
+<tr><td>9,0 / 10</td><td>Sécurité</td><td>R26</td></tr>
+<tr><td>8,7 / 10</td><td>UX</td><td>R32</td></tr>
+<tr><td>8,7 / 10</td><td>Performance</td><td>R32</td></tr>
+<tr><td>8,7 / 10</td><td>Portails</td><td>R32</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R21</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R22</td></tr>
+<tr><td>8,5 / 10</td><td>UX</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Performance</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R23</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R24</td></tr>
+<tr><td>8,5 / 10</td><td>Sécurité</td><td>R25</td></tr>
+<tr><td>8,5 / 10</td><td>Valeur</td><td>R25</td></tr>
+<tr><td>8,4 / 10</td><td>UX</td><td>R26</td></tr>
+<tr><td>8,4 / 10</td><td>UX</td><td>R27</td></tr>
+<tr><td>8,4 / 10</td><td>UX</td><td>R28</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R21</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R22</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R23</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R24</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R25</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R26</td></tr>
+<tr><td>8,0 / 10</td><td>Valeur</td><td>R26</td></tr>
+<tr><td>8,0 / 10</td><td>Performance</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R27</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R28</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R29</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R29</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R30</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R30</td></tr>
+<tr><td>8,0 / 10</td><td>UX</td><td>R31</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R31</td></tr>
+<tr><td>8,0 / 10</td><td>Fonctionnalités</td><td>R32</td></tr>
+<tr><td>8,0 / 10</td><td>Sécurité</td><td>R34</td></tr>
+</tbody></table>
+</div>
+  <p class="avis-ia__methode">Méthodologie : note affichée par application = meilleure moyenne mesurée (règle du cliquet : une note affichée ne baisse jamais) ; meilleure note individuelle par application sur les rondes R1 à R13, avec l'IA qui l'a donnée. R1 à R10 : 5 testeurs (Copilot, Gemini, Muse, ChatGPT, Perplexity), Grok exclu. R11 à R31 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Valeur) ; R32 à R34 : 5 testeurs (Utilisabilité, Performance, Sécurité, Fonctionnalités, Portails). Meilleure note individuelle : référence figée de la période bêta initiale (R1–R13, décision de Steve du 3 décembre 2026) — une note individuelle mesurée ensuite, même plus haute, ne la remplace pas ; toutes les notes individuelles ≥ 8,0 / 10 sont listées ci-dessus, chacune avec son testeur et sa ronde, et ne sont jamais des moyennes. R1–R15 : seuls les meilleurs scores de chaque application sont conservés (rapports détaillés non archivés). Réserve de méthode R32 : les testeurs Utilisabilité, Performance et Portails ont repris les notes affichées au lieu de noter leur angle — leurs notes R32 sont listées telles que rapportées en R32. Rondes R11, R12 et R13, moyennes sur 5 testeurs (ces moyennes ne remplacent pas les meilleures notes ci-dessus) : R11 — OMEGA AI 6,0 ; Relay 4,8 ; MarketPulse 4,8 ; Business Ultimum 4,8 ; Bunkers OS 4,0 ; WB1 3,6. R12 — Business Ultimum 6,4 ; Relay 5,8 ; Bunkers OS 5,4 ; OMEGA AI 5,2 ; MarketPulse 4,8 ; WB1 4,6. R13 — Business Ultimum 6,8 ; Relay 6,0 ; Bunkers OS 5,9 ; MarketPulse 5,7 ; OMEGA AI 5,6 ; WB1 5,0. R25 — OMEGA AI 8,7 ; Relay 8,0 ; MarketPulse 8,5 ; Business Ultimum 8,4 ; Bunkers OS Zeta 8,8 ; WB1 8,7. R26 — OMEGA AI 8,6 ; Relay 7,9 ; MarketPulse 8,4 ; Business Ultimum 8,3 ; Bunkers OS Zeta 8,8 ; WB1 8,6. R27 — OMEGA AI 7,0 ; Relay 7,0 ; MarketPulse 6,8 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,0 ; WB1 7,3. R28 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,2 ; Bunkers OS Zeta 6,9 ; WB1 6,8. R29 — OMEGA AI 6,9 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,6. R30 — OMEGA AI 7,0 ; Relay 6,8 ; MarketPulse 6,7 ; Business Ultimum 7,3 ; Bunkers OS Zeta 6,9 ; WB1 6,7. R31 — OMEGA AI 6,8 ; Relay 6,7 ; MarketPulse 6,6 ; Business Ultimum 7,1 ; Bunkers OS Zeta 6,8 ; WB1 6,6. R32 — OMEGA AI 8,6 ; Relay 8,0 ; MarketPulse 8,3 ; Business Ultimum 8,0 ; Bunkers OS Zeta 8,3 ; WB1 8,3. R33 — OMEGA AI 7,9 ; Relay 7,8 ; MarketPulse 7,8 ; Business Ultimum 7,3 ; Bunkers OS Zeta 7,6 ; WB1 7,6. R34 — OMEGA AI 7,9 ; Relay 7,7 ; MarketPulse 7,7 ; Business Ultimum 7,4 ; Bunkers OS Zeta 7,6 ; WB1 7,6. Données du 3 décembre 2026.</p>
 </section>
 <script>
 (function () {
   "use strict";
   var DONNEES = {
-    dateMiseAJour: "2026-12-02",
+    dateMiseAJour: "2026-12-03",
     testeursNotants: ["Copilot", "Gemini", "Muse", "ChatGPT", "Perplexity"],
     testeursSansNote: [],
     applications: [
