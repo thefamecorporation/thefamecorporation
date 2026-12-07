@@ -1,4 +1,5 @@
 /*! fame-omega-float.js v1.0.0 — boîte OMEGA AI flottante, depuis chaque site (staging, 2026-12-06).
+ * Lettrage signature OMEGA AI (2026-12-06, approuvé par Steve) : fond noir #000, serif blanc Georgia — boîte, boutons et liens.
  *
  * Exigence Steve : contrôler OMEGA de partout dans l'écosystème — la boîte
  * de chat OMEGA doit être disponible depuis les 14 sites (hors OMEGA lui-même).
@@ -127,33 +128,34 @@
     var style = document.createElement("style");
     style.id = "fame-omega-float-style";
     style.textContent =
-      "#fame-omega-float-panel{position:fixed;right:16px;bottom:84px;z-index:9975;width:min(420px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;color:#111;border-radius:16px;border:1px solid #ccc;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}" +
+      "#fame-omega-float-panel{position:fixed;right:16px;bottom:84px;z-index:9975;width:min(420px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;background:#000;color:#fff;border-radius:16px;border:1px solid #fff;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden;font-family:Georgia,'Times New Roman',Times,serif}" +
       "#fame-omega-float-panel[hidden]{display:none!important}" +
-      ".fame-omega-float-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #eee}" +
-      ".fame-omega-float-head strong{flex:1;font-size:1.05rem}" +
-      ".fame-omega-float-mode{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid #111}" +
-      ".fame-omega-float-mode.creator{background:#111;color:#fff}" +
-      ".fame-omega-float-close{appearance:none;border:1px solid #ccc;background:#fff;border-radius:8px;min-width:40px;min-height:40px;font:inherit;cursor:pointer}" +
-      ".fame-omega-float-gate{padding:10px 14px;border-bottom:1px solid #eee;font-size:.9rem;background:#f7f7f7}" +
+      ".fame-omega-float-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #fff}" +
+      ".fame-omega-float-omega{font-size:1.7rem;line-height:1}" +
+      ".fame-omega-float-head strong{flex:1;font-size:1.05rem;letter-spacing:.02em}" +
+      ".fame-omega-float-mode{font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid #fff;color:#fff}" +
+      ".fame-omega-float-mode.creator{background:#fff;color:#000}" +
+      ".fame-omega-float-close{appearance:none;border:1px solid #fff;background:#000;color:#fff;border-radius:8px;min-width:40px;min-height:40px;font:inherit;cursor:pointer}" +
+      ".fame-omega-float-gate{padding:10px 14px;border-bottom:1px solid #fff;font-size:.9rem;background:#000}" +
       ".fame-omega-float-gate .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}" +
-      ".fame-omega-float-gate button{appearance:none;padding:8px 14px;border-radius:999px;border:1px solid #111;background:#fff;color:#111;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}" +
-      ".fame-omega-float-gate button.primary{background:#111;color:#fff}" +
+      ".fame-omega-float-gate button{appearance:none;padding:8px 14px;border-radius:999px;border:1px solid #fff;background:#000;color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}" +
+      ".fame-omega-float-gate button.primary{background:#fff;color:#000}" +
       ".fame-omega-float-log{flex:1;overflow-y:auto;padding:12px 14px;display:grid;gap:10px;align-content:start;min-height:120px}" +
-      ".fame-omega-float-log p{margin:0;font-size:.95rem;line-height:1.45}" +
-      ".fame-omega-float-log .q{font-weight:700}" +
-      ".fame-omega-float-log .err{color:#b3261e}" +
-      ".fame-omega-float-log .sys{color:#555;font-size:.85rem}" +
-      ".fame-omega-float-creator{border-top:1px solid #eee;padding:10px 14px;font-size:.9rem;display:grid;gap:8px}" +
+      ".fame-omega-float-log p{margin:0;font-size:.95rem;line-height:1.45;background:#111;border:1px solid #fff;border-radius:12px;padding:10px 12px;justify-self:start;max-width:95%}" +
+      ".fame-omega-float-log .q{font-weight:700;background:#fff;color:#000;justify-self:end}" +
+      ".fame-omega-float-log .err{color:#ff8a80}" +
+      ".fame-omega-float-log .sys{color:#bbb;font-size:.85rem}" +
+      ".fame-omega-float-creator{border-top:1px solid #fff;padding:10px 14px;font-size:.9rem;display:grid;gap:8px}" +
       ".fame-omega-float-creator[hidden]{display:none!important}" +
       ".fame-omega-float-creator h4{margin:0;font-size:.95rem}" +
       ".fame-omega-float-creator .row{display:flex;flex-wrap:wrap;gap:8px}" +
       ".fame-omega-float-creator button,.fame-omega-float-creator input{font:inherit;font-size:.9rem}" +
-      ".fame-omega-float-creator button{appearance:none;padding:8px 14px;border-radius:999px;border:1px solid #111;background:#fff;color:#111;font-weight:700;cursor:pointer}" +
-      ".fame-omega-float-creator input{flex:1;min-width:140px;padding:8px 12px;border:1px solid #ccc;border-radius:8px}" +
-      ".fame-omega-float-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eee}" +
-      ".fame-omega-float-form input{flex:1;min-width:0;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font:inherit;font-size:16px}" +
-      ".fame-omega-float-form button{appearance:none;padding:10px 18px;border-radius:10px;border:1px solid #111;background:#111;color:#fff;font:inherit;font-weight:700;cursor:pointer}" +
-      ".fame-omega-float-foot{padding:8px 14px 12px;font-size:.82rem;color:#555}" +
+      ".fame-omega-float-creator button{appearance:none;padding:8px 14px;border-radius:999px;border:1px solid #fff;background:#000;color:#fff;font-weight:700;cursor:pointer}" +
+      ".fame-omega-float-creator input{flex:1;min-width:140px;padding:8px 12px;border:1px solid #fff;border-radius:8px;background:#000;color:#fff}" +
+      ".fame-omega-float-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #fff}" +
+      ".fame-omega-float-form input{flex:1;min-width:0;padding:10px 12px;border:1px solid #fff;border-radius:10px;font:inherit;font-size:16px;background:#000;color:#fff}" +
+      ".fame-omega-float-form button{appearance:none;padding:10px 18px;border-radius:10px;border:1px solid #fff;background:#fff;color:#000;font:inherit;font-weight:700;cursor:pointer}" +
+      ".fame-omega-float-foot{padding:8px 14px 12px;font-size:.82rem;color:#bbb}" +
       ".fame-omega-float-foot a{color:inherit}";
     document.head.appendChild(style);
   }
@@ -176,7 +178,7 @@
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", "Chat OMEGA AI");
     panel.innerHTML =
-      '<div class="fame-omega-float-head"><strong>OMEGA AI</strong>' +
+      '<div class="fame-omega-float-head"><span class="fame-omega-float-omega" aria-hidden="true">Ω</span><strong>OMEGA AI</strong>' +
       '<span class="fame-omega-float-mode" id="fame-omega-float-mode">Client</span>' +
       '<button class="fame-omega-float-close" type="button" id="fame-omega-float-close" aria-label="Fermer">✕</button></div>' +
       '<div class="fame-omega-float-gate" id="fame-omega-float-gate">' +
