@@ -88,7 +88,14 @@ footer p{margin:10px 0}
 .logo-img-footer{width:150px;height:150px}
 @media(max-width:640px){header{padding:56px 16px 44px}.timeline{padding-left:20px}.milestone::before{left:-29px}}
 </style>
-</head>
+<style id="gros-boutons">
+/* GROS BOUTONS — regle Steve 2026-12-05 : hauteur min. 48px, police >=16px, padding >=12px 20px */
+.btn{min-height:48px;padding:14px 20px;font-size:16px}
+.filters button{min-height:48px;padding:12px 20px;font-size:16px}
+.lang button{min-height:48px;padding:12px 20px;font-size:16px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;margin:6px 8px;border:1px solid var(--blue);border-radius:999px;font-size:16px}
+@media (max-width:640px){.btn{display:block;width:100%;text-align:center}}
+</style></head>
 <body>
 <header>
 <div class="lang"><button id="btn-fr" class="active" onclick="setLang('fr')">FR</button><button id="btn-en" onclick="setLang('en')">EN</button></div>

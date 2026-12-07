@@ -253,7 +253,7 @@
         entries.forEach(function (en) {
           if (en.isIntersecting) {
             if (!mcCheckedOnce) { mcCheckedOnce = true; checkConnectors(); }
-            if (!mcTimer) mcTimer = setInterval(checkConnectors, 60000);
+            if (!mcTimer) mcTimer = setInterval(checkConnectors, 300000);
           } else if (mcTimer) { clearInterval(mcTimer); mcTimer = null; }
         });
       });

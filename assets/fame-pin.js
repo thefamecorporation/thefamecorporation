@@ -1,5 +1,36 @@
 /* fame-pin.js — double vérification par PIN (2e facteur)
- * Module client partagé des 6 applications Fame Software + 4 portails (v1.1.0).
+ * Module client partagé des 6 applications Fame Software + 4 portails + 5 portails artistes (v1.2.0).
+ *
+ * v1.1.1 (2026-12-05, demande Steve 10:24 EST) : suppression du doublon
+ * de vérification — la saisie des PIN 1 + PIN 2 ne se fait PLUS QUE dans
+ * la boîte flottante (modale) : les champs v1/v2, le clavier et le bouton
+ * « Vérifier mes PIN » de la section ont été retirés des pages (la
+ * section ne garde qu'un bouton « Ouvrir la boîte de vérification » et
+ * le bouton « PIN oubliés ? »). verifyPins() accepte désormais les PIN
+ * en arguments (appel direct depuis la modale) ; le repli lecture v1/v2
+ * est conservé pour compatibilité avec une ancienne page.
+ *
+ * v1.2.0 (2026-12-05, demande Steve 13:50-13:51 + 14:04 EST) : boîte
+ * flottante UNIFIÉE de connexion (une seule modale, comme la boîte PIN
+ * v1.1.0) — connexion / inscription / double PIN / empreinte / bêta /
+ * VIP / Passer. Auto-ouverture à l'ouverture de la page si non connecté
+ * et non skippé (sessionStorage fame-login-skipped-v1) ; la section
+ * « Connexion » (#fame-connexion, état + bouton) rouvre la boîte.
+ * GROS BOUTONS pour chaque option (>= 56 px, >= 17 px, pleine largeur).
+ * Pont PIN <-> WebAuthn : écoute de 'fame-webauthn:login' (état +
+ * événement 'fame-login:webauthn') ; l'empreinte n'est proposée que si
+ * FameWebAuthn est chargé ET que la section #fame-webauthn existe.
+ * VIP honnête : AUCUNE route /api/vip côté serveur, aucun compte VIP
+ * n'existe — l'option affiche « VIP bientôt disponible », sans appel
+ * réseau, sans code, sans simulation d'accès. Bêta : renvoie vers les
+ * formulaires bêta existants du portail Fame Software (signupBeta /
+ * mailto) ; AUCUN compteur en direct inventé (le « 6/100 » du portail
+ * est une valeur éditoriale figée : 5 IA + Steve, 4 déc. 2026).
+ * La vérification des PIN reste déléguée à la boîte PIN existante
+ * (openModal) : une seule interface de saisie des PIN (v1.1.1).
+ * La définition des PIN depuis la boîte de connexion (premier
+ * paramétrage, sans PIN existant) passe par /api/pin/set, comme la
+ * section ; la modification de PIN existants reste dans la section.
  *
  * v1.1.0 (2026-12-03, demande Steve 23:18 EST) : boîte flottante de
  * vérification des 2 PIN — la saisie des PIN 1 + PIN 2 se fait dans une
@@ -7,12 +38,9 @@
  * (bouton flottant, bouton de la section, ou automatiquement quand une
  * action sensible exige les PIN via elevate()). La modale réutilise la
  * logique de vérification existante (mêmes appels /api/pin/verify, mêmes
- * sessions, mêmes verrouillages) : elle recopie ses 8 cases dans les
- * groupes v1/v2 de la section puis appelle verifyPins() — aucune
- * réécriture de la sécurité, aucun endpoint changé, aucun PIN affiché
- * en clair. La section reste le point d'entrée et affiche les mêmes
- * messages ; la modale les reflète (statut + compte à rebours de
- * verrouillage).
+ * sessions, mêmes verrouillages). La section reste le point d'entrée et
+ * affiche les mêmes messages ; la modale les reflète (statut + compte à
+ * rebours de verrouillage).
  *
  * Modèle retenu (spécification Steve 2026-12-03 18:16 EST, implémentée
  * côté serveur en v1.3.19 — code local ~/workspace/fame-server/src/index.js,
@@ -142,7 +170,37 @@
       modalVerify: "Vérifier mes PIN",
       modalClose: "Fermer",
       openFloating: "Ouvrir la boîte de vérification",
-      floatingVerify: "Vérifier mes PIN"
+      floatingVerify: "Vérifier mes PIN",
+      loginTitle: "Connexion",
+      loginLede: "Connectez-vous à votre compte Fame Software, créez-en un, ou passez sans vous connecter.",
+      loginMenuLogin: "Se connecter",
+      loginMenuSignup: "Créer un compte",
+      loginMenuFingerprint: "Se connecter par empreinte",
+      loginMenuVerifyPin: "Vérifier mes PIN",
+      loginMenuBeta: "Devenir bêta-testeur",
+      loginMenuVip: "Entrer VIP",
+      loginMenuSkip: "Passer",
+      loginClose: "Fermer",
+      loginBack: "Retour",
+      loginSubmit: "Se connecter",
+      loginSignupSubmit: "Créer mon compte",
+      loginEmail: "Courriel",
+      loginPassword: "Mot de passe (8 caractères minimum)",
+      loginPasswordCurrent: "Mot de passe",
+      loginPasswordConfirm: "Confirmer le mot de passe",
+      loginFingerprintHint: "Suivez les instructions d'empreinte sur votre appareil…",
+      loginFingerprintUnavailable: "L'empreinte n'est pas disponible sur ce site pour le moment : connectez-vous avec votre courriel et votre mot de passe.",
+      loginVipSoon: "VIP bientôt disponible — aucun compte VIP n'existe encore côté serveur. Les comptes VIP sont créés par Steve (administrateur) ; revenez quand l'accès VIP sera ouvert.",
+      loginBetaNote: "L'inscription bêta se fait sur le portail Fame Software.",
+      loginSectionTitle: "Connexion",
+      loginSectionLoggedOut: "Vous n'êtes pas connecté.",
+      loginSectionOpen: "Ouvrir la boîte de connexion",
+      loginSectionFingerprint: "Session par empreinte active sur cet appareil.",
+      loginSetPinsTitle: "Définir mes deux PIN",
+      loginSetPinsLede: "Choisissez deux PIN différents de 4 chiffres : ils protègent vos actions sensibles.",
+      loginSetPinsSubmit: "Définir mes deux PIN",
+      loginLater: "Plus tard",
+      loginSkipNote: "Vous pouvez passer sans vous connecter : la boîte ne s'ouvrira plus pendant cette visite. La section « Connexion » ci-dessous permet de la rouvrir à tout moment."
     },
     en: {
       checking: "Checking whether two-factor PIN verification is available…",
@@ -186,7 +244,37 @@
       modalVerify: "Verify my PINs",
       modalClose: "Close",
       openFloating: "Open the verification box",
-      floatingVerify: "Verify my PINs"
+      floatingVerify: "Verify my PINs",
+      loginTitle: "Sign in",
+      loginLede: "Sign in to your Fame Software account, create one, or continue without signing in.",
+      loginMenuLogin: "Sign in",
+      loginMenuSignup: "Create an account",
+      loginMenuFingerprint: "Sign in with fingerprint",
+      loginMenuVerifyPin: "Verify my PINs",
+      loginMenuBeta: "Become a beta tester",
+      loginMenuVip: "Enter VIP",
+      loginMenuSkip: "Skip",
+      loginClose: "Close",
+      loginBack: "Back",
+      loginSubmit: "Sign in",
+      loginSignupSubmit: "Create my account",
+      loginEmail: "Email",
+      loginPassword: "Password (at least 8 characters)",
+      loginPasswordCurrent: "Password",
+      loginPasswordConfirm: "Confirm password",
+      loginFingerprintHint: "Follow the fingerprint instructions on your device…",
+      loginFingerprintUnavailable: "Fingerprint is not available on this site yet: please sign in with your email and password.",
+      loginVipSoon: "VIP coming soon — no VIP account exists on the server yet. VIP accounts are created by Steve (administrator); come back when VIP access opens.",
+      loginBetaNote: "Beta sign-up happens on the Fame Software portal.",
+      loginSectionTitle: "Sign in",
+      loginSectionLoggedOut: "You are not signed in.",
+      loginSectionOpen: "Open the sign-in box",
+      loginSectionFingerprint: "Fingerprint session active on this device.",
+      loginSetPinsTitle: "Set my two PINs",
+      loginSetPinsLede: "Choose two different 4-digit PINs: they protect your sensitive actions.",
+      loginSetPinsSubmit: "Set my two PINs",
+      loginLater: "Later",
+      loginSkipNote: "You can skip without signing in: the box will not open again during this visit. The “Sign in” section below reopens it at any time."
     }
   };
   function lang() {
@@ -340,13 +428,13 @@
     // La boîte flottante reflète exactement les messages de la section.
     if (modalEls) setModalStatus(msg, isError);
     if (modalOpen && msg === t("pinVerified")) {
-      // Vérification réussie (par la boîte ou par la section) : la
-      // boîte se referme, la session élevée est active.
+      // Vérification réussie (par la boîte) : la boîte se referme, la
+      // session élevée est active.
       modalVerifying = false;
       closeModal(false);
     } else if (modalOpen && modalVerifying && isError) {
       // Échec de vérification : on vide les cases de la boîte et on
-      // remet le focus au début, comme la section le fait (v1).
+      // remet le focus au début.
       modalVerifying = false;
       clearGroup("mv1"); clearGroup("mv2");
       focusFirstBox("mv1");
@@ -541,6 +629,7 @@
     refreshResetVisibility();
     setBusy(false);
     refreshTrigger();
+    refreshLoginSection();
   }
   function refreshResetVisibility() {
     var admin = !!(externalAuth && externalAuth.adminToken);
@@ -681,7 +770,10 @@
         hideLock();
         setStatus(created ? t("pinsSet") : t("pinsChanged"));
         refreshUI();
-        focusFirstBox("v1");
+        // v1.1.1 : après définition des PIN, proposer la boîte de
+        // vérification (la section n'a plus de cases v1/v2).
+        var openModalBtn = document.getElementById("fame-pin-open-modal-btn");
+        if (openModalBtn) openModalBtn.focus();
         try {
           document.dispatchEvent(new CustomEvent("fame-pin:pins-set", {
             detail: { app: cfg.app, email: email, created: created }
@@ -702,11 +794,17 @@
       .then(function () { setBusy(false); });
   }
 
-  function verifyPins() {
+  // v1.1.1 : la vérification ne se fait plus que dans la boîte flottante.
+  // verifyPins accepte les PIN en arguments (appel direct depuis la
+  // modale) ; sans arguments, repli sur les groupes v1/v2 de la section
+  // (compatibilité avec une ancienne page qui les aurait encore).
+  function verifyPins(pin1, pin2) {
     var email = getEmail();
     if (!email) { setStatus(t("loginFail"), true); return; }
-    var pin1 = readGroup("v1");
-    var pin2 = readGroup("v2");
+    if (pin1 === undefined || pin2 === undefined) {
+      pin1 = readGroup("v1");
+      pin2 = readGroup("v2");
+    }
     if (!isPin(pin1) || !isPin(pin2)) {
       setStatus(t("pinIncomplete"), true);
       return;
@@ -998,22 +1096,469 @@
       focusFirstBox("mv1");
       return;
     }
-    // La boîte pilote la section : on recopie ses 8 chiffres dans les
-    // groupes v1/v2 puis on appelle la vérification existante — mêmes
-    // appels, mêmes sessions, mêmes verrouillages.
-    var v1 = groupInputs("v1");
-    var v2 = groupInputs("v2");
-    if (v1.length < 4 || v2.length < 4) {
-      setModalStatus(t("genericError"), true);
+    // v1.1.1 : la boîte est la seule interface de vérification — on
+    // vérifie directement avec ses 8 chiffres (plus de copie vers les
+    // groupes v1/v2 de la section, supprimés des pages).
+    modalVerifying = true;
+    verifyPins(pin1, pin2);
+    pin1 = wipe(pin1); pin2 = wipe(pin2);
+  }
+
+
+  /* ---------- boîte flottante de connexion unifiée (v1.2.0) ----------
+     Voir l'en-tête v1.2.0. Règles : mots de passe / PIN jamais stockés,
+     jamais affichés en clair, effacés après envoi ; jetons de session
+     (15 min) en sessionStorage seulement, comme le reste du fichier. */
+  var LOGIN_SKIP_KEY = "fame-login-skipped-v1";
+  var BETA_URL = "https://thefamecorporation.github.io/famesoftware#beta-relay";
+  var loginEls = null;
+  var loginOpen = false;
+  var loginView = "menu";
+  var loginAutoOpened = false;
+  var loginBridgeWired = false;
+  var loginSkippedMem = false;
+
+  function loginSkipped() {
+    try { return sessionStorage.getItem(LOGIN_SKIP_KEY) === "1"; } catch (e) { return loginSkippedMem; }
+  }
+  function setLoginSkipped() {
+    loginSkippedMem = true;
+    try { sessionStorage.setItem(LOGIN_SKIP_KEY, "1"); } catch (e) { /* stockage indisponible */ }
+  }
+  function waLoggedIn() {
+    try { return !!(global.FameWebAuthn && typeof global.FameWebAuthn.isLoggedIn === "function" && global.FameWebAuthn.isLoggedIn()); } catch (e) { return false; }
+  }
+  function webauthnReady() {
+    try { return !!(global.FameWebAuthn && typeof global.FameWebAuthn.login === "function" && document.getElementById("fame-webauthn")); } catch (e) { return false; }
+  }
+
+  function ensureLoginStyle() {
+    if (!document.head || document.getElementById("fame-login-style")) return;
+    var style = document.createElement("style");
+    style.id = "fame-login-style";
+    style.textContent =
+      ".fame-login[hidden]{display:none!important}" +
+      ".fame-login{border:1px solid var(--line,#ccc);border-radius:12px;padding:16px 18px;margin:16px 0;background:var(--panel,#fff);color:var(--ink,#111)}" +
+      ".fame-login-title{font-size:1.05rem;margin:0 0 8px}" +
+      ".fame-login-status{margin:0 0 12px;font-size:.92rem;color:var(--muted,#555)}" +
+      ".fame-login-actions{display:flex;flex-wrap:wrap;gap:8px}" +
+      ".fame-wa[hidden]{display:none!important} .fame-wa{border:1px solid var(--line,#ccc);border-radius:12px;padding:16px 18px;margin:16px 0;background:var(--panel,#fff);color:var(--ink,#111)} .fame-wa-title{font-size:1.05rem;margin:0 0 8px} .fame-wa-lede{margin:0 0 12px;font-size:.92rem;color:var(--muted,#555)} .fame-wa-actions{display:flex;flex-wrap:wrap;gap:8px} .fame-wa-btn{appearance:none;padding:10px 16px;border:1px solid var(--line,#ccc);border-radius:999px;background:var(--panel,#fff);color:var(--ink,#111);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer} .fame-wa-btn-primary{background:var(--ink,#111);color:var(--bg,#fff);border-color:var(--ink,#111)} .fame-wa-btn:disabled{opacity:.55;cursor:wait} .fame-wa-btn-small{padding:6px 12px;font-size:.85rem} .fame-wa-register{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#ccc)} .fame-wa-label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px} .fame-wa-input{display:block;width:100%;max-width:320px;padding:9px 12px;margin-bottom:10px;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--panel,#fff);color:var(--ink,#111);font:inherit} .fame-wa-note{font-size:.85rem;color:var(--muted,#555);margin:8px 0 0} .fame-wa-status{margin:12px 0 0;font-size:.92rem} .fame-wa-status.error{color:#b3261e} .fame-wa-manage{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,#ccc)} .fame-wa-subtitle{font-size:.95rem;margin:0 0 8px} .fame-wa-list{list-style:none;margin:0;padding:0;display:grid;gap:8px} .fame-wa-cred{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem} .fame-wa-list-status{font-size:.9rem;color:var(--muted,#555);margin:0 0 8px}" +
+      "#fame-login-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9990;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}" +
+      "#fame-login-modal-overlay[hidden]{display:none!important}" +
+      ".fame-login-modal{background:#fff;color:#111;border-radius:16px;max-width:420px;width:100%;padding:20px;box-sizing:border-box;box-shadow:0 12px 40px rgba(0,0,0,.35);max-height:calc(100vh - 32px);overflow-y:auto}" +
+      ".fame-login-modal h3{margin:0 0 6px;font-size:1.15rem}" +
+      ".fame-login-modal .fame-login-lede{margin:0 0 14px;font-size:.95rem;color:#444}" +
+      ".fame-login-bigbtn{display:block;width:100%;min-height:56px;padding:14px 22px;margin:0 0 10px;border-radius:14px;border:1px solid #111;background:#fff;color:#111;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-sizing:border-box;text-align:center}" +
+      ".fame-login-bigbtn-primary{background:#111;color:#fff}" +
+      ".fame-login-bigbtn:disabled{opacity:.55;cursor:wait}" +
+      ".fame-login-label{display:block;font-size:.9rem;font-weight:700;margin:12px 0 6px}" +
+      ".fame-login-input{display:block;width:100%;min-height:52px;padding:12px 14px;margin-bottom:10px;border:1px solid #ccc;border-radius:10px;background:#fff;color:#111;font:inherit;font-size:16px;box-sizing:border-box}" +
+      ".fame-login-modal .fame-login-status{margin:12px 0 0;font-size:.95rem}" +
+      ".fame-login-modal .fame-login-status.error{color:#b3261e}" +
+      ".fame-login-note{margin:12px 0 0;font-size:.85rem;color:#555}" +
+      ".fame-login-modal .fame-pin-group{display:flex;gap:6px;margin-bottom:10px}" +
+      ".fame-login-modal .fame-pin-box{width:44px;height:52px;text-align:center;font-size:1.3rem;padding:6px 0;border:1px solid #ccc;border-radius:8px;background:#fff;color:#111;font:inherit}" +
+      ".fame-login-modal .fame-pin-group-label{font-size:.85rem;font-weight:700;margin:10px 0 6px}";
+    document.head.appendChild(style);
+  }
+
+  function loginPinGroupHTML(label, name) {
+    var boxes = "";
+    for (var i = 1; i <= 4; i++) {
+      boxes += '<input class="fame-pin-box" type="password" inputmode="numeric" autocomplete="off" autocorrect="off" maxlength="1" pattern="[0-9]*" aria-label="' + label + ", chiffre " + i + ' sur 4">';
+    }
+    return '<p class="fame-pin-group-label">' + label + '</p>' +
+      '<div class="fame-pin-group" role="group" aria-label="' + label + '" data-fame-pin-group="' + name + '">' + boxes + "</div>";
+  }
+
+  function setLoginStatus(msg, isError) {
+    if (loginEls && loginEls.status) {
+      loginEls.status.textContent = msg || "";
+      loginEls.status.className = "fame-login-status" + (isError ? " error" : "");
+    }
+  }
+
+  function showLoginView(name) {
+    loginView = name;
+    if (!loginEls) return;
+    var views = ["menu", "login", "signup", "pins", "vip"];
+    views.forEach(function (v) {
+      var el = document.getElementById("fame-login-view-" + v);
+      if (el) el.hidden = (v !== name);
+    });
+    if (name === "menu") {
+      var waBtn = document.getElementById("fame-login-btn-wa");
+      if (waBtn) waBtn.hidden = !webauthnReady();
+      var pinBtn = document.getElementById("fame-login-btn-pin");
+      if (pinBtn) pinBtn.hidden = !(isLoggedIn() && pinSet);
+    }
+    if (name === "login") {
+      var em = document.getElementById("fame-login-email");
+      if (em) em.focus();
+    }
+  }
+
+  function applyLoginLabels() {
+    if (!loginEls) return;
+    var setText = function (id, key) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = t(key);
+    };
+    setText("fame-login-modal-title", "loginTitle");
+    setText("fame-login-modal-lede", "loginLede");
+    setText("fame-login-btn-login", "loginMenuLogin");
+    setText("fame-login-btn-signup", "loginMenuSignup");
+    setText("fame-login-btn-wa", "loginMenuFingerprint");
+    setText("fame-login-btn-pin", "loginMenuVerifyPin");
+    setText("fame-login-btn-beta", "loginMenuBeta");
+    setText("fame-login-btn-vip", "loginMenuVip");
+    setText("fame-login-btn-skip", "loginMenuSkip");
+    setText("fame-login-submit", "loginSubmit");
+    setText("fame-login-signup-submit", "loginSignupSubmit");
+    setText("fame-login-setpins-submit", "loginSetPinsSubmit");
+    setText("fame-login-close-btn", "loginClose");
+    setText("fame-login-vip-text", "loginVipSoon");
+    setText("fame-login-skip-note", "loginSkipNote");
+    var backs = loginEls.dialog ? loginEls.dialog.querySelectorAll("[data-fame-login-back]") : [];
+    for (var i = 0; i < backs.length; i++) backs[i].textContent = t("loginBack");
+    var labels = loginEls.dialog ? loginEls.dialog.querySelectorAll(".fame-login-label") : [];
+    var labelKeys = ["loginEmail", "loginPasswordCurrent", "loginEmail", "loginPassword", "loginPasswordConfirm"];
+    for (var j = 0; j < labels.length && j < labelKeys.length; j++) labels[j].textContent = t(labelKeys[j]);
+  }
+
+  function buildLoginModal() {
+    if (loginEls || !document.body) return;
+    ensureLoginStyle();
+    var overlay = document.createElement("div");
+    overlay.id = "fame-login-modal-overlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="fame-login-modal" role="dialog" aria-modal="true" aria-labelledby="fame-login-modal-title">' +
+      '<h3 id="fame-login-modal-title">' + t("loginTitle") + "</h3>" +
+      '<p class="fame-login-lede" id="fame-login-modal-lede">' + t("loginLede") + "</p>" +
+      '<div id="fame-login-view-menu">' +
+      '<button class="fame-login-bigbtn fame-login-bigbtn-primary" type="button" id="fame-login-btn-login">' + t("loginMenuLogin") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-btn-signup">' + t("loginMenuSignup") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-btn-wa">' + t("loginMenuFingerprint") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-btn-pin">' + t("loginMenuVerifyPin") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-btn-beta">' + t("loginMenuBeta") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-btn-vip">' + t("loginMenuVip") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-btn-skip">' + t("loginMenuSkip") + "</button>" +
+      '<p class="fame-login-note" id="fame-login-skip-note">' + t("loginSkipNote") + "</p>" +
+      "</div>" +
+      '<div id="fame-login-view-login" hidden>' +
+      '<label class="fame-login-label" for="fame-login-email">' + t("loginEmail") + "</label>" +
+      '<input class="fame-login-input" id="fame-login-email" type="email" autocomplete="email" placeholder="vous@exemple.ca">' +
+      '<label class="fame-login-label" for="fame-login-password">' + t("loginPasswordCurrent") + "</label>" +
+      '<input class="fame-login-input" id="fame-login-password" type="password" autocomplete="current-password">' +
+      '<button class="fame-login-bigbtn fame-login-bigbtn-primary" type="button" id="fame-login-submit">' + t("loginSubmit") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" data-fame-login-back>' + t("loginBack") + "</button>" +
+      "</div>" +
+      '<div id="fame-login-view-signup" hidden>' +
+      '<label class="fame-login-label" for="fame-login-email-new">' + t("loginEmail") + "</label>" +
+      '<input class="fame-login-input" id="fame-login-email-new" type="email" autocomplete="email" placeholder="vous@exemple.ca">' +
+      '<label class="fame-login-label" for="fame-login-password-new">' + t("loginPassword") + "</label>" +
+      '<input class="fame-login-input" id="fame-login-password-new" type="password" autocomplete="new-password">' +
+      '<label class="fame-login-label" for="fame-login-password-confirm">' + t("loginPasswordConfirm") + "</label>" +
+      '<input class="fame-login-input" id="fame-login-password-confirm" type="password" autocomplete="new-password">' +
+      '<button class="fame-login-bigbtn fame-login-bigbtn-primary" type="button" id="fame-login-signup-submit">' + t("loginSignupSubmit") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" data-fame-login-back>' + t("loginBack") + "</button>" +
+      "</div>" +
+      '<div id="fame-login-view-pins" hidden>' +
+      '<p class="fame-login-lede">' + t("loginSetPinsLede") + "</p>" +
+      loginPinGroupHTML("PIN 1", "lm-new1") +
+      loginPinGroupHTML("Confirmer le PIN 1", "lm-new1c") +
+      loginPinGroupHTML("PIN 2", "lm-new2") +
+      loginPinGroupHTML("Confirmer le PIN 2", "lm-new2c") +
+      '<button class="fame-login-bigbtn fame-login-bigbtn-primary" type="button" id="fame-login-setpins-submit">' + t("loginSetPinsSubmit") + "</button>" +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-later-btn">' + t("loginLater") + "</button>" +
+      "</div>" +
+      '<div id="fame-login-view-vip" hidden>' +
+      '<p class="fame-login-lede" id="fame-login-vip-text">' + t("loginVipSoon") + "</p>" +
+      '<button class="fame-login-bigbtn" type="button" data-fame-login-back>' + t("loginBack") + "</button>" +
+      "</div>" +
+      '<p class="fame-login-status" id="fame-login-modal-status" aria-live="polite"></p>' +
+      '<button class="fame-login-bigbtn" type="button" id="fame-login-close-btn">' + t("loginClose") + "</button>" +
+      "</div>";
+    document.body.appendChild(overlay);
+    loginEls = {
+      overlay: overlay,
+      dialog: overlay.firstElementChild || overlay.firstChild,
+      status: document.getElementById("fame-login-modal-status")
+    };
+    ["lm-new1", "lm-new1c", "lm-new2", "lm-new2c"].forEach(wireGroup);
+    var on = function (id, fn) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("click", fn);
+    };
+    on("fame-login-btn-login", function () { setLoginStatus(""); showLoginView("login"); });
+    on("fame-login-btn-signup", function () { setLoginStatus(""); showLoginView("signup"); });
+    on("fame-login-btn-wa", loginWithFingerprint);
+    on("fame-login-btn-pin", function () { closeLoginBox(false); openModal(false); });
+    on("fame-login-btn-beta", openBeta);
+    on("fame-login-btn-vip", function () { setLoginStatus(""); showLoginView("vip"); });
+    on("fame-login-btn-skip", function () { closeLoginBox(true); });
+    on("fame-login-submit", doLoginModal);
+    on("fame-login-signup-submit", doSignupModal);
+    on("fame-login-setpins-submit", doSetPinsModal);
+    on("fame-login-later-btn", function () { showLoginView("menu"); });
+    on("fame-login-close-btn", function () { closeLoginBox(true); });
+    var backs = loginEls.dialog ? loginEls.dialog.querySelectorAll("[data-fame-login-back]") : [];
+    for (var i = 0; i < backs.length; i++) {
+      backs[i].addEventListener("click", function () { setLoginStatus(""); showLoginView("menu"); });
+    }
+    var pw = document.getElementById("fame-login-password");
+    if (pw) pw.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doLoginModal(); } });
+    var pwNew = document.getElementById("fame-login-password-new");
+    if (pwNew) pwNew.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doSignupModal(); } });
+    overlay.addEventListener("click", function (ev) { if (ev.target === overlay) closeLoginBox(true); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && loginOpen) closeLoginBox(true); });
+  }
+
+  function openLoginBox() {
+    if (!document.body) return false;
+    buildLoginModal();
+    if (!loginEls) return false;
+    applyLoginLabels();
+    setLoginStatus("");
+    showLoginView("menu");
+    loginEls.overlay.hidden = false;
+    loginOpen = true;
+    var first = document.getElementById("fame-login-btn-login");
+    if (first) first.focus();
+    return true;
+  }
+
+  function closeLoginBox(cancel) {
+    if (!loginEls || !loginOpen) return;
+    loginOpen = false;
+    var pw = document.getElementById("fame-login-password");
+    if (pw) pw.value = "";
+    var pwNew = document.getElementById("fame-login-password-new");
+    if (pwNew) pwNew.value = "";
+    var pwConf = document.getElementById("fame-login-password-confirm");
+    if (pwConf) pwConf.value = "";
+    ["lm-new1", "lm-new1c", "lm-new2", "lm-new2c"].forEach(clearGroup);
+    setLoginStatus("");
+    loginEls.overlay.hidden = true;
+    if (cancel) setLoginSkipped();
+    refreshLoginSection();
+  }
+
+  function scheduleLoginAutoOpen() {
+    setTimeout(function () {
+      if (loginAutoOpened) return;
+      loginAutoOpened = true;
+      if (!isLoggedIn() && !waLoggedIn() && !loginSkipped() && !modalOpen) openLoginBox();
+    }, 900);
+  }
+
+  function loginWithFingerprint() {
+    if (!webauthnReady()) { setLoginStatus(t("loginFingerprintUnavailable"), true); return; }
+    setLoginStatus(t("loginFingerprintHint"));
+    try {
+      var r = global.FameWebAuthn.login();
+      if (r && typeof r.then === "function") {
+        r.catch(function (err) { setLoginStatus(errMessage(err, "empreinte"), true); });
+      }
+    } catch (err) { setLoginStatus(errMessage(err, "empreinte"), true); }
+  }
+
+  function openBeta() {
+    closeLoginBox(false);
+    var target = document.getElementById("beta-relay");
+    if (target && target.scrollIntoView) { target.scrollIntoView({ block: "start" }); return; }
+    try { window.open(BETA_URL, "_blank", "noopener"); } catch (e) { window.location.href = BETA_URL; }
+  }
+
+  function doLoginModal() {
+    var emailEl = document.getElementById("fame-login-email");
+    var pwEl = document.getElementById("fame-login-password");
+    var submitBtn = document.getElementById("fame-login-submit");
+    var email = trim(emailEl ? emailEl.value : "");
+    var password = pwEl ? pwEl.value : "";
+    if (!isEmail(email)) { setLoginStatus(t("invalidEmail"), true); if (emailEl) emailEl.focus(); return; }
+    if (!password) { setLoginStatus(t("loginFail"), true); if (pwEl) pwEl.focus(); return; }
+    if (submitBtn) submitBtn.disabled = true;
+    setLoginStatus("");
+    apiJSON("/api/accounts/login", { method: "POST", body: { email: email, password: password } })
+      .then(function (res) {
+        password = wipe(password);
+        if (pwEl) pwEl.value = "";
+        if (!res.ok || !res.data) throw serverError(res, "Connexion impossible.");
+        var token = res.data.token || "";
+        if (!token) throw new Error("Le serveur n'a pas renvoyé de jeton de session.");
+        store(LOGIN_KEY, token);
+        store(LOGIN_EMAIL_KEY, res.data.email || email);
+        var exp = res.data.expires_at ? new Date(res.data.expires_at).getTime() : Date.now() + 15 * 60 * 1000;
+        store(LOGIN_EXP_KEY, String(exp));
+        store(STEPUP_KEY, ""); store(STEPUP_EXP_KEY, "");
+        pinSet = !!res.data.pin_set;
+        hideLock();
+        setStatus(pinSet ? t("loginOkPin") : t("loginOkNoPin"));
+        setLoginStatus(pinSet ? t("loginOkPin") : t("loginOkNoPin"));
+        refreshUI();
+        refreshLoginSection();
+        if (!pinSet) showLoginView("pins");
+        else showLoginView("menu");
+        try {
+          document.dispatchEvent(new CustomEvent("fame-pin:login", {
+            detail: { app: cfg.app, email: res.data.email || email, role: res.data.role || null, pin_set: pinSet }
+          }));
+        } catch (e) { /* anciens navigateurs */ }
+      })
+      .catch(function (err) {
+        password = wipe(password);
+        if (pwEl) pwEl.value = "";
+        if (err && err.status === 429) {
+          if (err.lockedUntil) showLock(err.lockedUntil);
+          setLoginStatus(errMessage(err, "connexion"), true);
+        } else if (err && err.status === 401) {
+          if (err.lockedUntil) { showLock(err.lockedUntil); setLoginStatus(errMessage(err, "connexion"), true); }
+          else setLoginStatus(t("loginFail"), true);
+        } else setLoginStatus(errMessage(err, "connexion"), true);
+      })
+      .then(function () { if (submitBtn) submitBtn.disabled = false; });
+  }
+
+  function doSignupModal() {
+    var emailEl = document.getElementById("fame-login-email-new");
+    var pwEl = document.getElementById("fame-login-password-new");
+    var cfEl = document.getElementById("fame-login-password-confirm");
+    var submitBtn = document.getElementById("fame-login-signup-submit");
+    var email = trim(emailEl ? emailEl.value : "");
+    var password = pwEl ? pwEl.value : "";
+    var confirm = cfEl ? cfEl.value : "";
+    if (!isEmail(email)) { setLoginStatus(t("invalidEmail"), true); if (emailEl) emailEl.focus(); return; }
+    if (password.length < 8) { setLoginStatus(t("passwordShort"), true); if (pwEl) pwEl.focus(); return; }
+    if (password !== confirm) { setLoginStatus(t("passwordMismatch"), true); if (cfEl) cfEl.focus(); return; }
+    if (submitBtn) submitBtn.disabled = true;
+    setLoginStatus("");
+    apiJSON("/api/accounts/create", { method: "POST", body: { email: email, password: password } })
+      .then(function (res) {
+        password = wipe(password); confirm = wipe(confirm);
+        if (pwEl) pwEl.value = "";
+        if (cfEl) cfEl.value = "";
+        if (!res.ok || !res.data) throw serverError(res, "Création du compte impossible.");
+        setLoginStatus(t("accountCreated"));
+        var loginEmail = document.getElementById("fame-login-email");
+        if (loginEmail) loginEmail.value = email;
+        showLoginView("login");
+        var loginPw = document.getElementById("fame-login-password");
+        if (loginPw) loginPw.focus();
+      })
+      .catch(function (err) {
+        password = wipe(password); confirm = wipe(confirm);
+        if (pwEl) pwEl.value = "";
+        if (cfEl) cfEl.value = "";
+        if (err && err.status === 409) setLoginStatus(t("accountExists"), true);
+        else if (err && err.code === "invalid_password") setLoginStatus(t("passwordShort"), true);
+        else if (err && err.code === "invalid_email") setLoginStatus(t("invalidEmail"), true);
+        else setLoginStatus(errMessage(err, "création de compte"), true);
+      })
+      .then(function () { if (submitBtn) submitBtn.disabled = false; });
+  }
+
+  // Premier paramétrage des PIN depuis la boîte (compte sans PIN).
+  // La MODIFICATION de PIN existants reste dans la section #fame-pin.
+  function doSetPinsModal() {
+    var email = getEmail();
+    if (!email) { setLoginStatus(t("loginFail"), true); return; }
+    if (pinSet) { setLoginStatus(t("loginOkPin")); showLoginView("menu"); return; }
+    var pin1 = readGroup("lm-new1");
+    var pin1c = readGroup("lm-new1c");
+    var pin2 = readGroup("lm-new2");
+    var pin2c = readGroup("lm-new2c");
+    if (!isPin(pin1) || !isPin(pin1c) || !isPin(pin2) || !isPin(pin2c)) {
+      setLoginStatus(t("pinIncomplete"), true);
       return;
     }
-    for (var j = 0; j < 4; j++) {
-      v1[j].value = pin1.charAt(j);
-      v2[j].value = pin2.charAt(j);
+    if (pin1 !== pin1c) { setLoginStatus(t("pin1ConfirmMismatch"), true); clearGroup("lm-new1c"); focusFirstBox("lm-new1c"); return; }
+    if (pin2 !== pin2c) { setLoginStatus(t("pin2ConfirmMismatch"), true); clearGroup("lm-new2c"); focusFirstBox("lm-new2c"); return; }
+    if (pin1 === pin2) { setLoginStatus(t("pinsMustDiffer"), true); clearGroup("lm-new2"); clearGroup("lm-new2c"); focusFirstBox("lm-new2"); return; }
+    var submitBtn = document.getElementById("fame-login-setpins-submit");
+    if (submitBtn) submitBtn.disabled = true;
+    setLoginStatus("");
+    apiJSON("/api/pin/set", { method: "POST", body: { email: email, pin1: pin1, pin2: pin2 } })
+      .then(function (res) {
+        pin1 = wipe(pin1); pin1c = wipe(pin1c); pin2 = wipe(pin2); pin2c = wipe(pin2c);
+        ["lm-new1", "lm-new1c", "lm-new2", "lm-new2c"].forEach(clearGroup);
+        if (!res.ok || !res.data) throw serverError(res, "Définition des PIN impossible.");
+        pinSet = true;
+        hideLock();
+        setStatus(t("pinsSet"));
+        setLoginStatus(t("pinsSet"));
+        refreshUI();
+        refreshLoginSection();
+        showLoginView("menu");
+        try {
+          document.dispatchEvent(new CustomEvent("fame-pin:pins-set", {
+            detail: { app: cfg.app, email: email, created: true }
+          }));
+        } catch (e) { /* anciens navigateurs */ }
+      })
+      .catch(function (err) {
+        pin1 = wipe(pin1); pin1c = wipe(pin1c); pin2 = wipe(pin2); pin2c = wipe(pin2c);
+        if (err && err.lockedUntil) showLock(err.lockedUntil);
+        if (err && err.code === "pin_must_differ") setLoginStatus(t("pinsMustDiffer"), true);
+        else if (err && err.code === "invalid_pin") setLoginStatus(t("pinIncomplete"), true);
+        else setLoginStatus(errMessage(err, "définition des PIN"), true);
+        ["lm-new1", "lm-new1c", "lm-new2", "lm-new2c"].forEach(clearGroup);
+      })
+      .then(function () { if (submitBtn) submitBtn.disabled = false; });
+  }
+
+  /* ---------- section « Connexion » (#fame-connexion) ---------- */
+  function refreshLoginSection() {
+    var st = document.getElementById("fame-login-status");
+    var openBtn = document.getElementById("fame-login-open-btn");
+    var logoutBtn = document.getElementById("fame-login-logout-btn");
+    var loggedIn = false;
+    try { loggedIn = isLoggedIn(); } catch (e) { loggedIn = false; }
+    var waOnly = !loggedIn && waLoggedIn();
+    if (st) {
+      st.textContent = loggedIn ? (t("loggedInAs") + getEmail()) :
+        waOnly ? t("loginSectionFingerprint") : t("loginSectionLoggedOut");
     }
-    pin1 = wipe(pin1); pin2 = wipe(pin2);
-    modalVerifying = true;
-    verifyPins();
+    if (openBtn) openBtn.hidden = loggedIn || waOnly;
+    if (logoutBtn) logoutBtn.hidden = !(loggedIn || waOnly);
+  }
+
+  function wireLoginSection() {
+    var openBtn = document.getElementById("fame-login-open-btn");
+    if (openBtn) openBtn.addEventListener("click", function () { openLoginBox(); });
+    var logoutBtn = document.getElementById("fame-login-logout-btn");
+    if (logoutBtn) logoutBtn.addEventListener("click", function () {
+      try {
+        if (waLoggedIn() && global.FameWebAuthn && typeof global.FameWebAuthn.logout === "function") global.FameWebAuthn.logout();
+      } catch (e) { /* la déconnexion PIN suit de toute façon */ }
+      logout();
+      refreshLoginSection();
+    });
+    refreshLoginSection();
+  }
+
+  /* ---------- pont PIN <-> WebAuthn (v1.2.0) ----------
+     Avant v1.2.0 : fame-pin.js ne mentionnait jamais FameWebAuthn et
+     personne n'écoutait 'fame-webauthn:login'. Le pont câblé ici est un
+     pont d'ÉTAT : sur connexion par empreinte, la section Connexion et
+     la boîte se mettent à jour et l'événement 'fame-login:webauthn' est
+     émis. Il n'y a PAS de fusion de sessions : aucun endpoint serveur
+     n'échange une session empreinte contre une session email, et
+     l'empreinte reste branchée côté serveur sur les comptes WB1 /
+     'admin' (limite v1.3.19 déjà notée en en-tête). */
+  function wireWebAuthnBridge() {
+    if (loginBridgeWired) return;
+    loginBridgeWired = true;
+    document.addEventListener("fame-webauthn:login", function () {
+      refreshLoginSection();
+      if (loginOpen) { setLoginStatus(t("loginSectionFingerprint")); showLoginView("menu"); }
+      try {
+        document.dispatchEvent(new CustomEvent("fame-login:webauthn", { detail: { app: cfg.app } }));
+      } catch (e) { /* anciens navigateurs */ }
+    });
+    document.addEventListener("fame-pin:login", function () { refreshLoginSection(); });
+    document.addEventListener("fame-pin:logout", function () { refreshLoginSection(); });
   }
 
   /* ---------- jeton WB1 : proposition masqué par défaut (staging) ----------
@@ -1076,12 +1621,19 @@
       elevateBlock: document.getElementById("fame-pin-elevate"),
       elevateBtn: document.getElementById("fame-pin-elevate-btn")
     };
-    ["new1", "new1c", "new2", "new2c", "cur1", "cur2", "v1", "v2"].forEach(wireGroup);
+    // v1.1.1 : plus de groupes v1/v2 dans la section (vérification dans
+    // la boîte uniquement) — on ne branche que les groupes restants.
+    ["new1", "new1c", "new2", "new2c", "cur1", "cur2"].forEach(wireGroup);
     wireKeypad("fame-pin-keypad-create", els.createPanel);
     wireKeypad("fame-pin-keypad-verify", els.verifyPanel);
-    // v1.1.0 : boîte flottante + bouton d'ouverture dans la section.
+    // v1.1.1 : le bouton d'ouverture est désormais statique dans la
+    // section (un seul exemplaire) ; on ne le crée en JS que s'il manque.
     buildModal();
-    if (els.verifyPanel && modalEls && !document.getElementById("fame-pin-open-modal-btn")) {
+    var staticOpenBtn = document.getElementById("fame-pin-open-modal-btn");
+    if (staticOpenBtn) {
+      modalEls.sectionBtn = staticOpenBtn;
+      staticOpenBtn.addEventListener("click", function () { openModal(false); });
+    } else if (els.verifyPanel && modalEls) {
       var openBtn = document.createElement("button");
       openBtn.id = "fame-pin-open-modal-btn";
       openBtn.type = "button";
@@ -1122,16 +1674,22 @@
       if (ev.key === "Enter") { ev.preventDefault(); createAccount(); }
     });
     wireWb1TokenToggle();
+    buildLoginModal();
+    wireLoginSection();
+    wireWebAuthnBridge();
+    scheduleLoginAutoOpen();
     if (!isLoggedIn()) { logoutLocal(); }
     refreshUI();
     probeServer();
   }
 
   global.FamePin = {
-    version: "1.1.0",
+    version: "1.2.0",
     init: init,
     openPinBox: openModal,
     closePinBox: closeModal,
+    openLoginBox: openLoginBox,
+    closeLoginBox: closeLoginBox,
     createAccount: createAccount,
     login: login,
     logout: logout,
