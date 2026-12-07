@@ -127,8 +127,6 @@
     var style = document.createElement("style");
     style.id = "fame-omega-float-style";
     style.textContent =
-      "#fame-omega-float-btn{position:fixed;left:16px;bottom:16px;z-index:9970;min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid #111;background:#111;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}" +
-      "#fame-omega-float-btn[hidden]{display:none!important}" +
       "#fame-omega-float-panel{position:fixed;right:16px;bottom:84px;z-index:9975;width:min(420px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;color:#111;border-radius:16px;border:1px solid #ccc;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}" +
       "#fame-omega-float-panel[hidden]{display:none!important}" +
       ".fame-omega-float-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #eee}" +
@@ -471,23 +469,10 @@
     if (existing) {
       wireExistingButton(existing);
       hideDeadLocalPanel();
-    } else {
-      /* Applis + portails artistes : nouveau bouton discret, bas-gauche
-         (le bouton PIN flottant est bas-droite ; rien en bas-gauche ici). */
-      if (!$("fame-omega-float-btn") && document.body) {
-        ensureStyle();
-        var btn = document.createElement("button");
-        btn.id = "fame-omega-float-btn";
-        btn.type = "button";
-        btn.setAttribute("aria-label", "Ouvrir le chat OMEGA AI");
-        btn.textContent = "OMEGA AI";
-        btn.addEventListener("click", function () {
-          if (els.panel && !els.panel.hidden) close();
-          else open();
-        });
-        document.body.appendChild(btn);
-      }
     }
+    /* 2026-12-06 : bouton bas-gauche supprime — sur les portails, seul le
+       bouton OMEGA existant (bas-droite) est reutilise ; la boite bas-droite
+       (wireExistingButton / hideDeadLocalPanel / buildPanel) est inchangee. */
     document.addEventListener("fame-pin:login", checkGate);
     document.addEventListener("fame-pin:verified", checkGate);
     document.addEventListener("fame-pin:pins-set", checkGate);
