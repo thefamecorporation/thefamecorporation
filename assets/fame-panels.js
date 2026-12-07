@@ -1,4 +1,4 @@
-/* fame-panels.js — panneaux partagés des 4 portails Fame Software (v1.0).
+/* fame-panels.js — panneaux partagés des 4 portails Fame Software (v1.1, 7 déc. 2026).
  *
  * COPIE CANONIQUE : ~/workspace/fame-qa/fame-panels.js
  * Déployée telle quelle dans assets/ de chaque portail :
@@ -20,6 +20,11 @@
  *
  * Aucune donnée simulée, aucun faux statut : tout état affiché vient du
  * serveur ou est marqué indisponible.
+ * v1.1 (7 déc. 2026) : le serveur /api/apps/status renvoie le nom dans le
+ * champ « app » (pas « name ») — la v1.0 affichait donc « ? ». Le nom est
+ * maintenant lu dans app.app, chaque application est un lien cliquable
+ * vers son URL réelle, et les compteurs 6 / 57 et 6 / 300 (registre du
+ * 7 déc. 2026) sont affichés, calculés depuis online_count.
  */
 (function () {
   "use strict";
@@ -178,6 +183,14 @@
       (detail ? '<span style="opacity:.85">' + esc(detail) + "</span>" : "") + "</div>";
   }
 
+  function rowLink(name, url, badgeHtml, detail) {
+    var label = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="font-weight:700">' + esc(name) + '</a>'
+      : '<span style="font-weight:700">' + esc(name) + '</span>';
+    return '<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.35)">' +
+      label + badgeHtml +
+      (detail ? '<span style="opacity:.85">' + esc(detail) + '</span>' : '') + '</div>';
+  }
+
   function checkConnectors() {
     if (!grid) return;
     grid.innerHTML = "<p><i>" + esc(t("Vérification de l'état…", "Checking status…")) + "</i></p>";
@@ -217,11 +230,16 @@
         var a = apps.data || {};
         var list = Array.isArray(a.apps) ? a.apps : (Array.isArray(a.applications) ? a.applications : null);
         if (list) {
+          var onlineCount = list.filter(function (a) { return a.online === true || a.status === 200 || a.status === "online" || a.status === "ok"; }).length;
+          html += row(t("Connecteurs calibrés", "Calibrated connectors"),
+            badge(onlineCount + " / 57 · " + onlineCount + " / 300", "ok"),
+            t("applications en ligne sur 57 (jalon) et 300 (objectif) — registre du 7 déc. 2026.", "apps online out of 57 (milestone) and 300 (goal) — registry of 7 Dec. 2026."));
           list.forEach(function (app) {
-            var name = app.name || app.id || "?";
-            var online = app.online === true || app.status === "online" || app.status === "ok";
+            var name = app.app || app.name || app.id || "?";
+            var online = app.online === true || app.status === 200 || app.status === "online" || app.status === "ok";
             var ms = app.ms != null ? app.ms : (app.response_ms != null ? app.response_ms : (app.responseMs != null ? app.responseMs : null));
-            html += row(name, badge(online ? t("En ligne", "Online") : t("Hors ligne", "Offline"), online ? "ok" : "bad"),
+            var url = app.url || app.href || null;
+            html += rowLink(name, url, badge(online ? t("En ligne", "Online") : t("Hors ligne", "Offline"), online ? "ok" : "bad"),
               (ms != null ? ms + " ms" : "") + (app.error ? " · " + app.error : ""));
           });
         } else if (a.online_count != null || a.total != null) {
