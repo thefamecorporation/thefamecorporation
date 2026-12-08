@@ -1,0 +1,37 @@
+{
+  "id": "thefamecorporation",
+  "name": "The Fame Corporation",
+  "category": "portail",
+  "url": "https://thefamecorporation.github.io/thefamecorporation/",
+  "tagline": {
+    "fr": "Fondée en août 2017 par Steve Pronovost, à Trois-Rivières, Québec.",
+    "en": "Founded in August 2017 by Steve Pronovost, in Trois-Rivières, Quebec."
+  },
+  "status": "en ligne",
+  "updatedAt": "2026-12-08T02:41:56Z",
+  "source": "Page en ligne vérifiée 8 déc. 2026",
+  "prices": [],
+  "releases": [
+    {
+      "title": "Album Stronger — Steve Fame",
+      "date": "2028",
+      "kind": "album"
+    }
+  ],
+  "counts": {
+    "sites": 16,
+    "artistes": 6,
+    "applications": 7
+  },
+  "links": {},
+  "facts": {
+    "fondee": "août 2017",
+    "fondateur": "Steve Pronovost",
+    "siege": "734 rue de Tonnancour, Trois-Rivières, QC G9A 4P6",
+    "studio": "2418 avenue Saint-Marc, Shawinigan",
+    "valeur": "2 500 000 $ US — PROJECTION (pas une valorisation vérifiée)"
+  },
+  "generatedAt": "2026-12-08T03:15:00-05:00",
+  "dataPath": "assets/js/site-data.json",
+  "repo": "thefamecorporation/thefamecorporation"
+}
