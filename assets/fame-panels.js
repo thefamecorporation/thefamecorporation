@@ -1,24 +1,31 @@
-/* fame-panels.js — panneaux partagés des portails Fame Software (v1.3, 7 déc. 2026).
+/* fame-panels.js — panneaux partagés des portails Fame Software (v1.3.1, 7 déc. 2026).
  *
  * COPIE CANONIQUE : ~/workspace/fame-software/hyperliaison-16-sites/fame-panels-v1.3.js
  * Déployée telle quelle dans assets/ de chaque portail :
  *   thefamecorporation/famesoftware, thefamecorporation/thefamecorporation,
- *   thefamecorporation/stevefame, r3rproduction/r3rproduction (copie r3r en attente).
+ *   r3rproduction/r3rproduction (v1.3.1, 7 déc. 2026).
  * Les copies doivent rester IDENTIQUES — toute correction se fait ici,
  * puis se recopie dans les dépôts.
  *
  * v1.3 (7 déc. 2026) : retour aux adresses EN LIGNE tant que le switch
- *   n'est pas terminé — Steve Fame sur thefamecorporation.github.io/stevefame/,
+ *   n'est pas terminé — Steve Fame sur son ancienne adresse,
  *   XchanGe sur r3rproduction.github.io/xchange/ (les adresses cibles du switch
  *   répondaient 404). Registre SITES16, repli XchanGe et réécriture des anciens
  *   liens mis à jour en conséquence ; à rebasculer vers les adresses cibles quand
  *   le switch sera en ligne.
  *
+ * v1.3.1 (7 déc. 2026) : bascule Steve Fame vers sa NOUVELLE adresse
+ *   r3rproduction.github.io/stevefame/ (en ligne, 200) — liste SITES16 et
+ *   réécriture corrigées : ancien -> nouveau. XchanGe RESTE sur
+ *   r3rproduction.github.io/xchange/ (adresse en ligne) tant que
+ *   sa nouvelle adresse répond 404 — ne pas basculer.
+ *
  * v1.2 (7 déc. 2026) : hyper-liaison des 16 sites. Registre SITES16 :
  * chaque site lie vers les 15 autres (« Nos portails » complétée à 16 liens
  * au chargement, menu Écosystème et liens de pied de page complétés aussi).
  * Nouvelles adresses du switch : Steve Fame -> r3rproduction.github.io/stevefame/,
- * XchanGe -> thefamecorporation.github.io/xchange/. XchanGe est signalée dans le
+ * XchanGe -> sa nouvelle adresse sur thefamecorporation (mise en ligne en
+ * attente). XchanGe est signalée dans le
  * panneau Multi-connecteurs comme 7e application en ligne mais non encore
  * enregistrée dans /api/apps/status côté serveur (à enregistrer par Kit1).
  *
@@ -48,18 +55,17 @@
   var SERVER = "https://fame-server.thastevefame.workers.dev";
   var BACKUP = "https://fame-server-backup.thastevefame.workers.dev";
 
-  /* Registre canonique des 16 sites — hyper-liaison (v1.3, 7 déc. 2026).
-   * Adresses EN LIGNE (v1.3) : Steve Fame sur thefamecorporation, XchanGe sur
-   * r3rproduction — tant que le switch n'est pas terminé, ce sont ces adresses
-   * qui répondent 200 ; les adresses cibles du switch (Steve Fame sur r3rproduction,
-   * XchanGe sur thefamecorporation) répondent 404. À rebasculer quand le switch
-   * sera en ligne.
+  /* Registre canonique des 16 sites — hyper-liaison (v1.3.1, 7 déc. 2026).
+   * Steve Fame a basculé vers sa NOUVELLE adresse r3rproduction.github.io/
+   * stevefame/ (en ligne, 200). XchanGe RESTE sur r3rproduction.github.io/
+   * xchange/ (adresse en ligne) tant que sa nouvelle adresse
+   * répond 404 — ne pas basculer XchanGe avant sa mise en ligne.
    * Même liste dans ~/workspace/fame-software/hyperliaison-16-sites/registre-16-sites.json */
   var SITES16 = [
     { name: "Fame Software", url: "https://thefamecorporation.github.io/famesoftware/", cat: "portail" },
     { name: "The Fame Corporation", url: "https://thefamecorporation.github.io/thefamecorporation/", cat: "portail" },
     { name: "R3R Production", url: "https://thefamecorporation.github.io/r3rproduction/", cat: "portail" },
-    { name: "Steve Fame", url: "https://thefamecorporation.github.io/stevefame/", cat: "artiste" },
+    { name: "Steve Fame", url: "https://r3rproduction.github.io/stevefame/", cat: "artiste" },
     { name: "Fame Style", url: "https://r3rproduction.github.io/famestyle/", cat: "artiste" },
     { name: "Chikas", url: "https://r3rproduction.github.io/chikas/", cat: "artiste" },
     { name: "El-Padré de la Cornus", url: "https://r3rproduction.github.io/elpadredelacornus/", cat: "artiste" },
@@ -347,7 +353,7 @@
     checkConnectors();
   }
 
-  /* ---------------- 3. Hyper-liaison des 16 sites (v1.3) ----------------
+  /* ---------------- 3. Hyper-liaison des 16 sites (v1.3.1) ----------------
    * Complète au chargement, depuis SITES16, les listes de liens du site :
    *  - section #nos-portails (ul.portails-liste) : 16 liens, texte « seize sites »
    *  - paragraphes .eco-links : 16 liens
@@ -365,15 +371,19 @@
       }
       return false;
     }
+    /* v1.3.1 : sens INVERSÉ par rapport à la v1.3 — l'ancienne adresse
+     * Steve Fame est réécrite vers la NOUVELLE (en ligne). XchanGe n'est
+     * PAS touchée : sa nouvelle adresse répond encore 404, ses liens
+     * restent sur l'adresse en ligne (r3rproduction.github.io/xchange/). */
     function fixOldSteveFame(root) {
       if (!root) return;
       var as = root.getElementsByTagName("a");
       for (var k = 0; k < as.length; k++) {
-        if (as[k].getAttribute("href") === "https://r3rproduction.github.io/stevefame/") {
-          as[k].setAttribute("href", "https://thefamecorporation.github.io/stevefame/");
+        if (as[k].getAttribute("href") === "https://thefamecorporation.github.io/stevefame/") {
+          as[k].setAttribute("href", "https://r3rproduction.github.io/stevefame/");
         }
-        if (as[k].getAttribute("href") === "https://thefamecorporation.github.io/xchange/") {
-          as[k].setAttribute("href", "https://r3rproduction.github.io/xchange/");
+        if (as[k].getAttribute("href") === "https://thefamecorporation.github.io/stevefame") {
+          as[k].setAttribute("href", "https://r3rproduction.github.io/stevefame");
         }
       }
     }
@@ -388,7 +398,7 @@
           html += '<li><a href="' + esc(SITES16[i].url) + '">' + esc(SITES16[i].name) + "</a></li>";
         }
         ul.innerHTML = html;
-        ul.setAttribute("data-sites16", "v1.3");
+        ul.setAttribute("data-sites16", "v1.3.1");
       }
       var intro = portails.querySelector("p");
       if (intro) {
@@ -409,7 +419,7 @@
         parts.push('<a href="' + esc(SITES16[j].url) + '" target="_blank" rel="noopener">' + esc(SITES16[j].name) + "</a>");
       }
       ecos[i].innerHTML = parts.join(" · ");
-      ecos[i].setAttribute("data-sites16", "v1.3");
+      ecos[i].setAttribute("data-sites16", "v1.3.1");
     }
     /* 3c. Menu latéral, groupe Écosystème (dernier <ul> du panneau) */
     var panel = document.getElementById("fsnav-panel");
@@ -429,7 +439,7 @@
             ecoUl.appendChild(li);
           }
         }
-        ecoUl.setAttribute("data-sites16", "v1.3");
+        ecoUl.setAttribute("data-sites16", "v1.3.1");
       }
     }
   }
