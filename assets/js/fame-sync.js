@@ -82,10 +82,10 @@
     { id: "business-ultimum",  name: "Business Ultimum",     cat: "application", url: GH_TFC + "business-ultimum/",  data: "assets/js/site-data.json" },
     { id: "bunkers-os-zeta",   name: "Bunkers OS Zeta",      cat: "application", url: GH_TFC + "bunkers-os-zeta/",   data: "assets/js/site-data.json" },
     { id: "wb1",               name: "WB1",                  cat: "application", url: GH_TFC + "wb1/",               data: "assets/js/site-data.json" },
-    /* XchanGe : adresse EN LIGNE = r3rproduction.github.io/xchange/ ;
-       la nouvelle adresse thefamecorporation.github.io/xchange/ est en 404
-       (Pages non activé) tant que le switch n'est pas terminé. */
-    { id: "xchange",           name: "XchanGe",              cat: "application", url: GH_R3R + "xchange/",           data: "assets/js/site-data.json" }
+    /* XchanGe : adresse EN LIGNE = thefamecorporation.github.io/xchange/
+       (Pages activé le 8 déc. 2026, switch terminé) ; l'ancienne adresse
+       r3rproduction est périmée. */
+    { id: "xchange",           name: "XchanGe",              cat: "application", url: GH_TFC + "xchange/",           data: "assets/js/site-data.json" }
   ];
 
   /* ------------------------------------------------------------------ */
