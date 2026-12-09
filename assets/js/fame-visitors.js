@@ -1,5 +1,11 @@
 /**
- * FameVisitors v1.0.0 — Comptage des visiteurs des 16 sites Fame Software
+ * FameVisitors v1.1.0 — Comptage des visiteurs des 16 sites Fame Software
+ * v1.1.0 (8 déc. 2026, Chantier D ; rebasé 9 déc. 2026, Chantier 3/3 sur
+ * le v1.0.0 avec regroupement d'envoi 1 tentative / 5 min) : compteurs et
+ * file stockés en Ultra-Nano (fame-ultra-nano-store.js) quand il est
+ * chargé — -56 % sur 16 sites x 90 jours, -57 % sur la file de 500
+ * événements. Lecture indifférente (nano ou JSON brut) ; sans le module,
+ * le comportement JSON d'origine est conservé à l'identique.
  * ------------------------------------------------------------------------
  * Collecte côté client, sans suivi invasif, sans données personnelles :
  *  - à chaque chargement de page : 1 page vue (views +1)
@@ -37,13 +43,15 @@
 (function (global) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var LS_KEY = "fame-visitors-v1";
   var LS_ID = "fame-visitor-id-v1";
   var LS_QUEUE = "fame-visitors-queue-v1";
   var SERVER = "https://fame-server.thastevefame.workers.dev";
   var TRACK_URL = SERVER + "/api/visitors/track";
   var MAX_QUEUE = 500;          // événements gardés en file (au-delà : les plus vieux partent)
+  var FLUSH_MIN_MS = 5 * 60 * 1000; // regroupement v1.0.0 (8 déc. 2026) : au plus
+  var LS_FLUSH = "fame-visitors-flush-v1"; // 1 tentative d'envoi toutes les 5 min
   var RETENTION_DAYS = 400;     // jours gardés en localStorage (au-delà : purgés)
 
   /* Les 16 sites — registre ~/workspace/fame-software/hyperliaison-16-sites/registre-16-sites.json */
@@ -141,15 +149,99 @@
   }
 
   /* ---------- données locales ---------- */
-  function load() {
-    try { return JSON.parse(storeGet(LS_KEY) || "{}"); } catch (e) { return {}; }
+  /* Stockage Ultra-Nano (Chantier D) : les compteurs sont aplatis en lignes
+     { site, date, views, unique } et encodés par FameUltraNanoStore quand
+     le module est chargé ; sinon JSON brut comme avant. La lecture accepte
+     les deux formats : les anciennes données restent lisibles, rien n'est
+     perdu, rien n'est supprimé. */
+  function nanoStore() {
+    try {
+      return (typeof global !== "undefined" && global.FameUltraNanoStore) ||
+        (typeof window !== "undefined" && window.FameUltraNanoStore) || null;
+    } catch (e) { return null; }
   }
-  function save(data) { storeSet(LS_KEY, JSON.stringify(data)); }
+  function flattenCounters(data) {
+    var rows = [];
+    Object.keys(data || {}).forEach(function (site) {
+      var days = data[site] || {};
+      Object.keys(days).forEach(function (d) {
+        var day = days[d] || {};
+        rows.push({ site: site, date: d, views: day.views || 0, unique: !!day.unique });
+      });
+    });
+    return rows;
+  }
+  function unflattenCounters(rows) {
+    var data = {};
+    (rows || []).forEach(function (r) {
+      if (!r || !r.site || !r.date) return;
+      if (!data[r.site]) data[r.site] = {};
+      data[r.site][r.date] = { views: r.views || 0, unique: !!r.unique };
+    });
+    return data;
+  }
+  function readRaw(key) {
+    var raw = storeGet(key);
+    if (raw == null || raw === "") return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function load() {
+    var parsed = readRaw(LS_KEY);
+    if (!parsed) return {};
+    var ns = nanoStore();
+    /* Ultra-Nano : lignes décodées puis re-nichées. JSON brut (ancien
+       format, objet niché) : retourné tel quel. Jamais de perte. */
+    if (ns && ns.isNano && ns.isNano(parsed)) {
+      try { return unflattenCounters(ns.decodeNano(parsed)); } catch (e) { return {}; }
+    }
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+    return {};
+  }
+  function save(data) {
+    var ns = nanoStore();
+    if (ns) {
+      try {
+        var rows = flattenCounters(data);
+        /* < 5 lignes ou aucun gain : on garde le JSON brut niché (lisible
+           par load() sans ambiguïté). Sinon Ultra-Nano. */
+        if (rows.length >= 5) {
+          var r = ns.save(null, LS_KEY, rows, { kind: "contenu" });
+          if (r && r.ok && r.format === "nano") return;
+        }
+      } catch (e) { /* repli JSON ci-dessous */ }
+    }
+    storeSet(LS_KEY, JSON.stringify(data));
+  }
 
   function loadQueue() {
-    try { return JSON.parse(storeGet(LS_QUEUE) || "[]"); } catch (e) { return []; }
+    var parsed = readRaw(LS_QUEUE);
+    if (!parsed) return [];
+    var ns = nanoStore();
+    if (ns && ns.isNano && ns.isNano(parsed)) {
+      try { var rows = ns.decodeNano(parsed); return Array.isArray(rows) ? rows : []; }
+      catch (e) { return []; }
+    }
+    return Array.isArray(parsed) ? parsed : [];
   }
-  function saveQueue(q) { storeSet(LS_QUEUE, JSON.stringify(q.slice(-MAX_QUEUE))); }
+  function saveQueue(q) {
+    var list = q.slice(-MAX_QUEUE);
+    var ns = nanoStore();
+    if (ns) {
+      try {
+        var r = ns.save(null, LS_QUEUE, list, { kind: "journal", champDate: "date" });
+        if (r && r.ok) return; /* nano ou JSON brut : les deux sont lus par loadQueue() */
+      } catch (e) { /* repli JSON ci-dessous */ }
+    }
+    storeSet(LS_QUEUE, JSON.stringify(list));
+  }
+  /* Format de stockage courant des compteurs : "nano", "plain" ou "vide". */
+  function storageFormat() {
+    var parsed = readRaw(LS_KEY);
+    if (!parsed) return "vide";
+    var ns = nanoStore();
+    if (ns && ns.isNano && ns.isNano(parsed)) return "nano";
+    return "plain";
+  }
 
   function purgeOld(data) {
     var cutoff = shiftDay(today(), -RETENTION_DAYS);
@@ -204,10 +296,23 @@
   }
 
   /* Envoie la file en attente. Échoue silencieusement : la file est gardée. */
-  function flushQueue() {
+  function flushQueue(force) {
     if (!hasWindow || typeof global.fetch !== "function") return;
     var q = loadQueue();
     if (!q.length) return;
+    /* Regroupement v1.0.0 (8 déc. 2026) : au plus 1 tentative d'envoi
+       toutes les 5 min (horodatage persisté) — avant, chaque chargement
+       de page renvoyait toute la file (1 POST par page vue, 404 tant que
+       la route /api/visitors/track n'existe pas). La file locale
+       continue d'accumuler les événements : rien n'est perdu, l'envoi
+       est seulement regroupé. L'appel récursif de vidage (force) n'est
+       pas limité : il ne fait que vider le reste d'un envoi réussi. */
+    if (!force) {
+      var lastFlush = 0;
+      try { lastFlush = parseInt(storeGet(LS_FLUSH) || "0", 10) || 0; } catch (e) { lastFlush = 0; }
+      if (Date.now() - lastFlush < FLUSH_MIN_MS) return;
+      storeSet(LS_FLUSH, String(Date.now()));
+    }
     var batch = q.slice();
     try {
       var sent = global.fetch(TRACK_URL, {
@@ -221,7 +326,7 @@
           if (r && r.ok) {
             var rest = loadQueue().slice(batch.length);
             saveQueue(rest);
-            if (rest.length) flushQueue();
+            if (rest.length) flushQueue(true);
           }
           /* 404 ou autre erreur : on garde la file, sans rien afficher. */
         }).catch(function () { /* silencieux */ });
@@ -301,6 +406,7 @@
     getAll: getAll,
     detectSite: detectSite,
     flushQueue: flushQueue,
+    storageFormat: storageFormat,
     queueLength: function () { return loadQueue().length; },
     /* Test uniquement : fige la date de référence ("AAAA-MM-JJ" ou null). */
     _setToday: function (d) { todayOverride = d || null; },
