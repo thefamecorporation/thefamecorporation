@@ -1,4 +1,4 @@
-/* fame-panels.js — panneaux partagés des portails Fame Software (v1.3.2, 8 déc. 2026).
+/* fame-panels.js — panneaux partagés des portails Fame Software (v1.3.2 + cache v1.0.0, 8 déc. 2026).
  *
  * COPIE CANONIQUE : ~/workspace/fame-software/hyperliaison-16-sites/fame-panels-v1.3.js
  * Déployée telle quelle dans assets/ de chaque portail :
@@ -244,14 +244,21 @@
       (detail ? '<span style="opacity:.85">' + esc(detail) + '</span>' : '') + '</div>';
   }
 
-  function checkConnectors() {
+  function checkConnectors(force) {
     if (!grid) return;
     grid.innerHTML = "<p><i>" + esc(t("Vérification de l'état…", "Checking status…")) + "</i></p>";
-    Promise.all([
-      fetchServerJSON("/api/health"),
-      fetchServerJSON("/api/omega/capabilities"),
-      fetchServerJSON("/api/apps/status")
-    ]).then(function (r) {
+    /* Cache client v1.0.0 (fame-cache.js) : les 3 lectures de statut sont
+       regroupées en un seul appel groupé mis en cache 10 min et partagé
+       entre les modules — au lieu de 3 requêtes par cycle de 5 min.
+       Le bouton « Vérifier » force une lecture fraîche. Sans
+       fame-cache.js, comportement d'avant. */
+    (window.FameCache && FameCache.getServerStatus
+      ? FameCache.getServerStatus(fetchServerJSON, null, force)
+      : Promise.all([
+          fetchServerJSON("/api/health"),
+          fetchServerJSON("/api/omega/capabilities"),
+          fetchServerJSON("/api/apps/status")
+        ])).then(function (r) {
       var health = r[0], caps = r[1], apps = r[2];
       var html = "";
       var usedServer = (health && health.server) || (caps && caps.server) || (apps && apps.server) || null;
@@ -339,7 +346,7 @@
   }
 
   if (grid && section) {
-    if (refreshBtn) refreshBtn.addEventListener("click", checkConnectors);
+    if (refreshBtn) refreshBtn.addEventListener("click", function () { checkConnectors(true); });
     if ("IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -354,7 +361,7 @@
       checkConnectors(); /* très vieux navigateur : une vérification au chargement */
     }
   } else if (grid) {
-    if (refreshBtn) refreshBtn.addEventListener("click", checkConnectors);
+    if (refreshBtn) refreshBtn.addEventListener("click", function () { checkConnectors(true); });
     checkConnectors();
   }
 
