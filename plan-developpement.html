@@ -95,7 +95,8 @@ footer p{margin:10px 0}
 .lang button{min-height:48px;padding:12px 20px;font-size:16px}
 nav a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;margin:6px 8px;border:1px solid var(--blue);border-radius:999px;font-size:16px}
 @media (max-width:640px){.btn{display:block;width:100%;text-align:center}}
-</style></head>
+</style><link rel="stylesheet" href="assets/bunker-protocol.css">
+</head>
 <body>
 <header>
 <div class="lang"><button id="btn-fr" class="active" onclick="setLang('fr')">FR</button><button id="btn-en" onclick="setLang('en')">EN</button></div>
@@ -306,5 +307,11 @@ function updateCounts(){
 document.querySelectorAll('#filters button').forEach(function(b){b.addEventListener('click',function(){setFilter(b.dataset.filter)})});
 updateCounts();
 </script>
+<script>window.BUNKER_SITE_SLUG = "thefamecorporation";</script>
+<script src="assets/bunker-protocol.js" defer></script>
+<a class="bunker-badge" data-bunker-badge href="https://thefamecorporation.github.io/famesoftware#buy-bunker">
+  <span class="bunker-badge-line">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</span>
+  <span class="bunker-badge-sub">Moteur: ML-KEM-1024 + ML-DSA-87 + AES-256-GCM + PBKDF2</span>
+</a>
 </body>
 </html>
