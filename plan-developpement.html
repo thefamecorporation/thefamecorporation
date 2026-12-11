@@ -96,7 +96,91 @@ footer p{margin:10px 0}
 nav a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;margin:6px 8px;border:1px solid var(--blue);border-radius:999px;font-size:16px}
 @media (max-width:640px){.btn{display:block;width:100%;text-align:center}}
 </style><link rel="stylesheet" href="assets/bunker-protocol.css">
-</head>
+<!-- RELOOK-PORTAILS-2026-12-11 debut (CSS additif, retirer = live octet pour octet) --><style id="relook-portails-2026-12-11">
+/* Relook portails 2026-12-11 — inspire du design final des 7 applications.
+   CSS additif seulement : aucun contenu, lien, prix ou fonction modifie. */
+:root{--rl-accent:#2f7bff;--rl-accent2:#ff2e4d;--rl-bg:#03050c;
+--rl-panel:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 55%,rgba(0,0,0,.28));
+--rl-line:color-mix(in srgb,var(--rl-accent) 46%,transparent);
+--rl-glow:color-mix(in srgb,var(--rl-accent) 34%,transparent)}
+[hidden]{display:none!important}
+html{scrollbar-color:var(--rl-accent) var(--rl-bg)}
+body{background-color:var(--rl-bg)!important;
+background-image:radial-gradient(900px 420px at 50% -120px,var(--rl-glow),transparent 65%),
+radial-gradient(700px 380px at 92% 12%,color-mix(in srgb,var(--rl-accent2) 13%,transparent),transparent 65%),
+linear-gradient(rgba(140,170,255,.045) 1px,transparent 1px),
+linear-gradient(90deg,rgba(140,170,255,.045) 1px,transparent 1px)!important;
+background-size:auto,auto,48px 48px,48px 48px!important}
+::selection{background:var(--rl-accent);color:#fff}
+/* En-tete = fenetre centrale premium, logo epingle en haut de la fenetre */
+body>header,body .wrap>header{position:relative;max-width:1080px;
+margin:18px auto 0;border:1px solid var(--rl-line);border-radius:22px;
+background:var(--rl-panel),rgba(4,7,16,.72);
+box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 24px 70px rgba(0,0,0,.62),0 0 44px var(--rl-glow);
+overflow:hidden}
+body>header::before,body .wrap>header::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;
+background:linear-gradient(90deg,var(--rl-accent),#fff3,var(--rl-accent2))}
+body header .fs-logo,body header .logo-img,body header .logo{
+border:2px solid var(--rl-line);
+box-shadow:0 0 0 6px color-mix(in srgb,var(--rl-accent) 12%,transparent),0 0 46px var(--rl-glow)}
+body header h1,body header .logo{text-shadow:0 0 26px var(--rl-glow)}
+body nav:not(.fsnav-panel){display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+body nav:not(.fsnav-panel) a{padding:8px 16px;border:1px solid var(--rl-line);border-radius:999px;
+background:rgba(0,0,0,.34);box-shadow:0 0 14px color-mix(in srgb,var(--rl-accent) 16%,transparent)}
+body .lang button{background:rgba(0,0,0,.42);border:1px solid var(--rl-line);color:#eaf0ff;
+border-radius:10px;box-shadow:0 0 12px color-mix(in srgb,var(--rl-accent) 14%,transparent)}
+body .lang button.active{background:linear-gradient(180deg,var(--rl-accent),color-mix(in srgb,var(--rl-accent) 55%,#000));
+border-color:var(--rl-accent);color:#fff;box-shadow:0 6px 20px var(--rl-glow)}
+body .omega-badge,body .chip{border:1px solid var(--rl-line);border-radius:999px;
+background:rgba(0,0,0,.46);box-shadow:0 0 18px var(--rl-glow);letter-spacing:.14em}
+/* Bouton menu + panneau : sombre premium, comme les applications */
+body .fsnav-btn{background:linear-gradient(180deg,rgba(16,24,46,.96),rgba(5,8,18,.96));
+color:#fff;border:1px solid var(--rl-line);border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px var(--rl-glow);letter-spacing:.06em}
+body .fsnav-btn .fsnav-bars i{background:#fff}
+body .fsnav-panel{background:linear-gradient(180deg,#070b18,#03050c);color:#eef2ff;
+border-right:1px solid var(--rl-line);box-shadow:24px 0 60px rgba(0,0,0,.72)}
+body .fsnav-title{color:var(--rl-accent);letter-spacing:.22em}
+body .fsnav-item{color:#eef2ff;border-left:3px solid transparent}
+body .fsnav-item:hover,body .fsnav-item.fsnav-active{background:color-mix(in srgb,var(--rl-accent) 16%,transparent);
+border-left-color:var(--rl-accent2);color:#fff}
+body .fsnav-overlay{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
+/* Fenetre de lecture centrale */
+body main{max-width:1080px;margin:22px auto 0;border:1px solid var(--rl-line);
+border-radius:22px;background:rgba(4,7,16,.58);
+box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 36px color-mix(in srgb,var(--rl-accent) 18%,transparent)}
+body main section>h2{text-shadow:0 0 20px var(--rl-glow)}
+body .kicker{color:var(--rl-accent)}
+/* Cartes sombres arrondies, bordures lumineuses */
+body .card,body .artist,body .album-card,body .avis-ia__carte,body .milestone,body .pillar,body .tier,body .step,body .app-col,body .r3r-artist-section{background:var(--rl-panel),rgba(6,9,20,.88);border:1px solid var(--rl-line);
+border-top:2px solid var(--rl-accent);border-radius:18px;
+box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 22px color-mix(in srgb,var(--rl-accent) 15%,transparent)}
+body .card:hover,body .artist:hover{border-color:var(--rl-accent);
+box-shadow:0 20px 54px rgba(0,0,0,.58),0 0 34px var(--rl-glow)}
+body .card img,body .artist img,body .album-card img{border-radius:14px}
+body .price{color:#fff;text-shadow:0 0 18px var(--rl-glow)}
+/* Boutons degrades premium */
+body .btn,body .share-btn,body .r3r-download-btn,body .track-dl,body .sf-dl{background:linear-gradient(180deg,var(--rl-accent),color-mix(in srgb,var(--rl-accent) 52%,#000));
+border:1px solid var(--rl-line);border-radius:12px;color:#fff;
+box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 20px var(--rl-glow);letter-spacing:.02em}
+body .btn:hover{filter:brightness(1.14);text-decoration:none}
+body .btn.ghost{background:rgba(0,0,0,.4);color:#eaf0ff}
+body .video-ad-btn{width:auto;max-width:calc(100vw - 32px)}
+/* Champs / boites de connexion si presentes : sombre, bordure lumineuse */
+body input,body select,body textarea{background:rgba(0,0,0,.5);color:#fff;
+border:1px solid var(--rl-line);border-radius:12px}
+body input:focus,body select:focus,body textarea:focus{outline:2px solid var(--rl-accent);
+outline-offset:1px;box-shadow:0 0 18px var(--rl-glow)}
+body a:focus-visible,body button:focus-visible{outline:2px solid var(--rl-accent);outline-offset:2px}
+body footer{border-top:1px solid var(--rl-line);
+background:linear-gradient(180deg,transparent,rgba(0,0,0,.5))}
+@media (max-width:720px){
+body>header,body .wrap>header,body main{width:calc(100% - 20px);margin-left:auto;margin-right:auto;border-radius:16px}
+body .wrap{padding-left:0;padding-right:0}
+body main{padding-left:14px;padding-right:14px}
+}
+@media (prefers-reduced-motion:reduce){body .card{transition:none}}
+</style><!-- RELOOK-PORTAILS-2026-12-11 fin --></head>
 <body>
 <header>
 <div class="lang"><button id="btn-fr" class="active" onclick="setLang('fr')">FR</button><button id="btn-en" onclick="setLang('en')">EN</button></div>
