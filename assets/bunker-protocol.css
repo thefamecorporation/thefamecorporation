@@ -1,7 +1,8 @@
-/* Protocol Bunker v3.7 — badge partagé des 16 sites (staging). */
+/* Protocol Bunker v4 — badge partagé des 16 sites (staging). */
 .bunker-badge {
   display: block;
   width: 100%;
+  text-decoration: none;
   margin: 32px 0 0 0;
   padding: 14px 16px 12px;
   background: #05070d;
