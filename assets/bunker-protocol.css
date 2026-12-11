@@ -1,0 +1,30 @@
+/* Protocol Bunker v3.7 — badge partagé des 16 sites (staging). */
+.bunker-badge {
+  display: block;
+  width: 100%;
+  margin: 32px 0 0 0;
+  padding: 14px 16px 12px;
+  background: #05070d;
+  border-top: 2px solid #2fd67e;
+  text-align: center;
+  font-family: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  line-height: 1.5;
+}
+.bunker-badge-line {
+  display: block;
+  color: #2fd67e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.bunker-badge-sub {
+  display: block;
+  color: #8fa8c8;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .bunker-badge-line { font-size: 11px; letter-spacing: 1px; }
+  .bunker-badge-sub { font-size: 10px; }
+}
