@@ -267,4 +267,49 @@ refresh();
 <script defer src="assets/fame-session-stable.js"></script>
 <!-- PORTAILS-BAS 2026-12-11 : Nos portails toujours colles en bas, juste avant le badge Bunker v4 (ordre Steve) -->
 <script>(function(){"use strict";function place(){try{var badge=document.querySelector("[data-bunker-badge]");if(!badge||!badge.parentNode)return;["#nos-portails-applications","#nos-portails","#portails",".portals-bar",".portal-links",".omega-eco-nav"].forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(el.nextElementSibling!==badge)badge.parentNode.insertBefore(el,badge);});});}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",place);else place();var n=0,t=setInterval(function(){place();if(++n>=30)clearInterval(t);},500);})();</script>
+
+<!-- bunker-auto-logout-sites-2026-12-14 -->
+<script id="bunker-auto-logout-sites">
+/* Protocol Bunker v4 — auto-déconnexion client (2026-12-14)
+   Inactivité 15 min (avertissement à 14 min), révocation serveur réelle,
+   effacement des jetons locaux, verrouillage visuel. Aucun code/PIN stocké.
+   Le serveur applique aussi idle 15 min / absolu 1 h (confiance 8 h). */
+(function(){'use strict';if(window.__bunkerAutoLogout)return;window.__bunkerAutoLogout=true;
+var API='https://fame-server.thastevefame.workers.dev';
+var IDLE_MS=15*60*1000,WARN_MS=14*60*1000,ACT_KEY='bunker-last-activity';
+var TOKENS=[['localStorage','fame-login-session',1],['sessionStorage','fame_poker_session',1],['localStorage','fame-pin-login-token',0],['localStorage','fame-pin-stepup-token',0]];
+var last=Date.now(),warned=false,done=false,banner=null,hadToken=false;
+try{var saved=+localStorage.getItem(ACT_KEY)||0;if(saved&&saved<last)last=saved;}catch(e){}
+function tokens(){var out=[];TOKENS.forEach(function(p){try{var v=window[p[0]].getItem(p[1]);if(v)out.push({store:p[0],key:p[1],value:v,logout:p[2]});}catch(e){}});return out;}
+hadToken=tokens().length>0;
+function activity(){if(done)return;last=Date.now();warned=false;hideBanner();try{localStorage.setItem(ACT_KEY,String(last));}catch(e){}}
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(ev){window.addEventListener(ev,activity,{passive:true,capture:true});});
+window.addEventListener('storage',function(e){if(e.key===ACT_KEY&&e.newValue){var v=+e.newValue;if(v>last){last=v;warned=false;hideBanner();}}if(e.key==='bunker-logout-signal'&&e.newValue)lock('Session fermée automatiquement (inactivité).');});
+function showBanner(sec){if(banner){banner.querySelector('span').textContent=sec;return;}
+ banner=document.createElement('div');banner.id='bunker-auto-logout-warning';banner.setAttribute('role','alert');
+ banner.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483647;background:#111;color:#fff;border:2px solid #e11d2e;border-radius:12px;padding:12px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center';
+ banner.innerHTML='Protocol Bunker v4 : déconnexion automatique dans <span>'+sec+'</span> s (inactivité). Touchez pour rester connecté.';
+ banner.addEventListener('pointerdown',activity);document.body.appendChild(banner);}
+function hideBanner(){if(banner){banner.remove();banner=null;}}
+function lock(msg){if(done)return;done=true;hideBanner();
+ var o=document.createElement('div');o.id='bunker-auto-logout-lock';o.setAttribute('role','alertdialog');
+ o.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 17px system-ui,sans-serif;text-align:center;padding:24px';
+ o.innerHTML='<div style="font-size:22px">Protocol Bunker v4</div><div>'+msg+'</div>';
+ var b=document.createElement('button');b.textContent='Reconnecter';b.style.cssText='background:#e11d2e;color:#fff;border:0;border-radius:10px;padding:12px 22px;font:700 16px system-ui,sans-serif;cursor:pointer';
+ b.onclick=function(){location.reload();};o.appendChild(b);document.body.appendChild(o);}
+function logout(){if(done)return;var ts=tokens();if(!ts.length){activity();return;}
+ ts.forEach(function(t){if(t.logout)try{fetch(API+'/api/accounts/logout',{method:'POST',headers:{'Content-Type':'application/json','X-Login-Session':t.value,'Authorization':'Bearer '+t.value},body:JSON.stringify({token:t.value}),keepalive:true}).catch(function(){});}catch(e){}
+  try{window[t.store].removeItem(t.key);}catch(e){}});
+ try{sessionStorage.removeItem('fame_poker_email');localStorage.setItem('bunker-logout-signal',String(Date.now()));}catch(e){}
+ lock('Session fermée automatiquement après 15 minutes d’inactivité.');}
+function tick(){if(done)return;var has=tokens().length>0;
+ if(has&&!hadToken){hadToken=true;activity();return;}
+ if(!has){hadToken=false;hideBanner();return;}
+ var idle=Date.now()-last;
+ if(idle>=IDLE_MS){logout();return;}
+ if(idle>=WARN_MS){warned=true;showBanner(Math.max(1,Math.ceil((IDLE_MS-idle)/1000)));}}
+setInterval(tick,1000);
+window.BunkerAutoLogout={idleSeconds:900,warningSeconds:840,logoutNow:logout,lastActivity:function(){return last;}};
+})();
+</script>
 </body></html>
